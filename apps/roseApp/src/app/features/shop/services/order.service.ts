@@ -4,9 +4,7 @@ import { Observable } from 'rxjs';
 import ShopEndPoint from '../enums/EndPoints';
 import { CreateOrderRequest, CreateOrderResponse } from '../interfaces/order.model/order.model';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class OrderService {
   private readonly _httpClient = inject(HttpClient);
 

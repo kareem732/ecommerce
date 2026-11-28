@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -16,12 +10,14 @@ import { AddressStore } from '../../stores/address/address.store';
 import { OrderService } from '../../services/order.service';
 import { PaymentService } from '../../services/payment.service';
 import { PaymentMethod as PaymentMethodType } from '../../interfaces/order.model/order.model';
+import { buildRedirectUrls } from '../../utils/checkout-redirect';
 
 @Component({
   selector: 'app-payment-method',
   imports: [LucideAngularModule, TranslatePipe, RouterLink, Button, CheckoutSteps],
   templateUrl: './payment-method.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(window:pageshow)': 'onPageShow()' },
 })
 export class PaymentMethod {
   private readonly addressStore = inject(AddressStore);
@@ -61,6 +57,10 @@ export class PaymentMethod {
     this.selected.set(method);
   }
 
+  protected onPageShow(): void {
+    this.loading.set(false);
+  }
+
   protected onCheckout(): void {
     const addressId = this.addressStore.selectedId();
     if (!addressId) {
@@ -72,20 +72,28 @@ export class PaymentMethod {
     const method = this.selected();
     this.loading.set(true);
 
-    const redirectUrls =
-      method === 'CREDIT_CARD' ? this.buildRedirectUrls() : {};
+    const redirectUrls = method === 'CREDIT_CARD' ? buildRedirectUrls() : {};
 
     this.orderService
       .createOrder({ addressId, paymentMethod: method, ...redirectUrls })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (res) => {
+        next: ({ payload }) => {
+          const orderId = payload.order.id;
+
           if (method === 'CASH_ON_DELIVERY') {
             this.loading.set(false);
-            void this.router.navigate(['/shop/payment-success']);
+            void this.router.navigate(['/shop/payment-success'], {
+              queryParams: { order_id: orderId },
+            });
             return;
           }
-          this.startCardPayment(res.payload.order.id);
+
+          if (payload.checkout) {
+            this.paymentService.redirectToCheckout(orderId, payload.checkout);
+            return;
+          }
+          this.startCardPayment(orderId);
         },
         error: () => {
           this.loading.set(false);
@@ -94,31 +102,12 @@ export class PaymentMethod {
       });
   }
 
-  private buildRedirectUrls(): { successUrl: string; cancelUrl: string } {
-    const origin = window.location.origin;
-
-    if (window.location.hostname === 'localhost') {
-      return { successUrl: `${origin}/`, cancelUrl: `${origin}/?pc=1` };
-    }
-
-    const base = (origin + window.location.pathname).replace(
-      /\/shop\/cart\/payment.*$/i,
-      '',
-    );
-    return {
-      successUrl: `${base}/shop/payment-success`,
-      cancelUrl: `${base}/shop/payment-cancel`,
-    };
-  }
-
   private startCardPayment(orderId: string): void {
     this.paymentService
-      .createCheckoutSession({ orderId, ...this.buildRedirectUrls() })
+      .payOrder(orderId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (res) => {
-          window.location.href = res.payload.checkoutUrl;
-        },
+        next: (checkout) => this.paymentService.redirectToCheckout(orderId, checkout),
         error: () => {
           this.loading.set(false);
           this.notifications.error('SHOP.PAYMENT.CHECKOUT_ERROR');

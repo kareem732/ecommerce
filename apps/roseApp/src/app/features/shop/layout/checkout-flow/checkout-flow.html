@@ -1,11 +1,10 @@
 <main class="flex flex-col lg:flex-row gap-6 lg:gap-10 w-full">
 
-  <!-- Left Side: current step (Cart / Shipping Address / ...) -->
   <section class="w-full min-w-0 flex-1">
+    <app-pending-payment-banner />
     <router-outlet />
   </section>
 
-  <!-- Right Side: Summary -->
   <section class="w-full lg:w-95 xl:w-96 shrink-0">
 
     <div class="flex items-center min-h-12.5 mb-6">
@@ -85,7 +84,6 @@
 
 </main>
 
-<!-- Products You May Like -->
 <section class="py-8 sm:py-12">
 
   <app-section-title>

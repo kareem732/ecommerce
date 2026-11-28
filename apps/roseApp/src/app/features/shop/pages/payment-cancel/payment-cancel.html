@@ -12,7 +12,9 @@
     />
   </div>
 
-  <h1 class="font-primary text-2xl font-bold text-[var(--text-heading)] sm:text-3xl">
+  <h1
+    class="font-primary text-2xl font-bold text-[var(--text-heading)] sm:text-3xl"
+  >
     {{ 'SHOP.PAYMENT.CANCEL_TITLE' | translate }}
   </h1>
 
@@ -21,12 +23,23 @@
   </p>
 
   <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
+    @if (orderId()) {
+    <button
+      type="button"
+      class="inline-flex h-11 items-center justify-center rounded-[10px] bg-[var(--btn-brand-bg)] px-6 font-primary text-sm font-medium text-[var(--btn-brand-text)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--btn-brand-bg)] focus-visible:ring-offset-2"
+      [disabled]="loading()"
+      (click)="retry()"
+    >
+      {{ 'SHOP.PAYMENT.TRY_AGAIN' | translate }}
+    </button>
+    } @else {
     <a
       routerLink="/shop/cart/payment"
       class="inline-flex h-11 items-center justify-center rounded-[10px] bg-[var(--btn-brand-bg)] px-6 font-primary text-sm font-medium text-[var(--btn-brand-text)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--btn-brand-bg)] focus-visible:ring-offset-2"
     >
       {{ 'SHOP.PAYMENT.TRY_AGAIN' | translate }}
     </a>
+    }
     <a
       routerLink="/shop/cart"
       class="inline-flex h-11 items-center justify-center rounded-[10px] border border-[var(--border-input)] px-6 font-primary text-sm font-medium text-[var(--text-strong)] transition-colors hover:bg-[var(--bg-card)]"

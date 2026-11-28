@@ -6,20 +6,20 @@ export type StatTone = 'rose' | 'blue' | 'green' | 'neutral';
 
 const TONES: Record<StatTone, { card: string; accent: string }> = {
   rose: {
-    card: 'bg-[#FBEAEA] dark:bg-rose-950/40',
-    accent: 'text-rose-800 dark:text-rose-300',
+    card: 'bg-[#FBEAEA] dark:bg-[var(--ov-red-soft)]',
+    accent: 'text-rose-800 dark:text-[var(--ov-pink)]',
   },
   blue: {
-    card: 'bg-[#0063D00D] dark:bg-sky-950/40',
-    accent: 'text-blue-700 dark:text-sky-300',
+    card: 'bg-[#0063D00D] dark:bg-[var(--ov-pink-soft)]',
+    accent: 'text-blue-700 dark:text-[var(--ov-pink)]',
   },
   green: {
-    card: 'bg-emerald-100/70 dark:bg-emerald-950/40',
-    accent: 'text-emerald-800 dark:text-emerald-300',
+    card: 'bg-emerald-100/70 dark:bg-[var(--ov-red-faint)]',
+    accent: 'text-emerald-800 dark:text-[var(--ov-pink)]',
   },
   neutral: {
-    card: 'bg-violet-100/60 dark:bg-slate-800/60',
-    accent: 'text-violet-800 dark:text-violet-300',
+    card: 'bg-violet-100/60 dark:bg-[var(--ov-pink-faint)]',
+    accent: 'text-violet-800 dark:text-[var(--ov-pink)]',
   },
 };
 

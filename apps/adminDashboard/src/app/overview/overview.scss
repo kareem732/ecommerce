@@ -11,13 +11,16 @@
 }
 
 :host-context(.dark) .period-btn {
-  color: #94a3b8;
+  color: var(--ov-text-muted);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
 
   &:hover {
-    color: #e2e8f0;
+    color: var(--ov-pink);
   }
 
   &[aria-pressed='true'] {
-    color: #fda4af;
+    color: var(--ov-pink);
+    border-bottom-color: var(--ov-red);
   }
 }

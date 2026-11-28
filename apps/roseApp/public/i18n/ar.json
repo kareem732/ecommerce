@@ -11,6 +11,8 @@
     "LOADING": "جاري التحميل...",
     "CONFIRM": "تأكيد",
     "CLOSE": "إغلاق",
+    "LIGHT_MODE": "الوضع الفاتح",
+    "DARK_MODE": "الوضع الداكن",
     "RETRY": "حاول مرة أخرى",
     "SHOP_NOW": "تسوق الآن"
   },
@@ -37,7 +39,11 @@
     "NOTIFICATIONS": "الإشعارات",
     "THEME_TOGGLE": "تبديل المظهر",
     "MENU": "القائمة",
-    "CLOSE_MENU": "إغلاق القائمة"
+    "CLOSE_MENU": "إغلاق القائمة",
+    "LOGO_ARIA": "الصفحة الرئيسية لمتجر روز",
+    "ACCOUNT_MENU_ARIA": "قائمة حساب المستخدم",
+    "PRIMARY_NAV_ARIA": "التنقل الرئيسي",
+    "MOBILE_NAV_ARIA": "التنقل على الموبايل"
   },
   "SEARCH": {
     "LOADING": "جارٍ تحميل المنتجات…",
@@ -201,7 +207,9 @@
     "EMAIL_PLACEHOLDER": "أدخل بريدك الإلكتروني",
     "SUBSCRIBE": "اشتراك",
     "SUCCESS": "شكراً لاشتراكك في نشرتنا البريدية!",
-    "INVALID_EMAIL": "يرجى إدخال بريد إلكتروني صحيح"
+    "INVALID_EMAIL": "يرجى إدخال بريد إلكتروني صحيح",
+    "LOGO_ARIA": "الصفحة الرئيسية لروز",
+    "NAV_ARIA": "التنقل في الفوتر"
   },
   "ABOUT": {
     "LABEL": "من نحن",
@@ -381,13 +389,27 @@
       "NO_ADDRESS": "يرجى اختيار عنوان الشحن أولاً.",
       "ORDER_ERROR": "تعذّر إنشاء طلبك. يرجى المحاولة مرة أخرى.",
       "CHECKOUT_ERROR": "تعذّر بدء عملية الدفع. يرجى المحاولة مرة أخرى.",
+      "VERIFYING": "جارٍ التحقق من الدفع...",
+      "ORDER_NUMBER": "رقم الطلب",
+      "VIEW_ORDER": "عرض الطلب",
       "SUCCESS_TITLE": "تم الدفع بنجاح",
       "SUCCESS_SUBTITLE": "شكرًا لك! تم إنشاء طلبك بنجاح.",
+      "ORDER_PLACED_TITLE": "تم إنشاء الطلب",
+      "ORDER_PLACED_SUBTITLE": "شكرًا لك! ستدفع نقدًا عند وصول طلبك.",
+      "PENDING_TITLE": "الدفع قيد المعالجة",
+      "PENDING_SUBTITLE": "لسه بنأكد الدفع. راجع طلبك بعد لحظات.",
+      "FAILED_TITLE": "فشلت عملية الدفع",
+      "FAILED_SUBTITLE": "لم يكتمل الدفع. يمكنك المحاولة مرة أخرى.",
+      "VERIFY_ERROR": "تعذّر التحقق من الدفع. راجع طلباتك.",
       "CONTINUE_SHOPPING": "متابعة التسوق",
       "CANCEL_TITLE": "تم إلغاء الدفع",
       "CANCEL_SUBTITLE": "لم تكتمل عملية الدفع. يمكنك المحاولة مرة أخرى في أي وقت.",
       "TRY_AGAIN": "حاول مرة أخرى",
-      "BACK_TO_CART": "العودة إلى السلة"
+      "BACK_TO_CART": "العودة إلى السلة",
+      "PENDING_BANNER_TITLE": "عندك طلب لم يتم دفعه",
+      "PENDING_BANNER_TEXT": "تم إنشاء الطلب #{{number}} لكن الدفع لم يكتمل. منتجات سلتك انتقلت لهذا الطلب.",
+      "COMPLETE_PAYMENT": "أكمل الدفع",
+      "VIEW_ORDERS": "عرض الطلبات"
     },
     "CART": {
       "ADDED": "تمت الإضافة إلى سلتك.",
@@ -431,7 +453,8 @@
       "RETRY": "إعادة المحاولة",
       "VIEW_IMAGE": "عرض الصورة",
       "MAIN_IMAGE_ALT": "{{title}} العرض الرئيسي للمنتج",
-      "THUMBNAIL_ALT": "{{title}} صورة مصغرة {{index}}"
+      "THUMBNAIL_ALT": "{{title}} صورة مصغرة {{index}}",
+      "PRICE_ARIA": "السعر"
     },
     "trustedCompanies": {
       "before": "موثوق بنا من أكثر من",
@@ -486,7 +509,8 @@
     "CONTINUE_SHOPPING": "متابعة التسوق",
     "EMPTY": "سلتك فارغة، هل تريد تجربة التسوق؟",
     "SUMMARY": "ملخص الطلب",
-    "RECOMMENDED_PRODUCTS": "منتجات قد تعجبك"
+    "RECOMMENDED_PRODUCTS": "منتجات قد تعجبك",
+    "CURRENCY": "جنيه"
   },
   "ORDERS": {
     "TITLE": "الطلبات",
@@ -496,11 +520,16 @@
     "PAID": "تم الدفع",
     "STATUS": "الحالة:",
     "PAYMENT_METHOD": "طريقة الدفع:",
+    "PAYMENT_STATUS_TITLE": "حالة الدفع:",
     "DELIVERY_STATUS": "حالة التوصيل:",
     "ORDER_ITEMS": "منتجات الطلب:",
-    "CURRENCY": "EGP",
+    "CURRENCY": "جنيه",
     "SHOW_ALL": "عرض الكل",
     "SHOW_LESS": "عرض أقل",
+    "LOADING": "جارٍ تحميل الطلبات...",
+    "EMPTY": "لا توجد طلبات",
+    "PAY_NOW": "ادفع الآن",
+    "PAYMENT_PENDING_HINT": "لم يتم دفع هذا الطلب بعد.",
     "STATUS_TYPES": {
       "PENDING": "قيد الانتظار",
       "PROCESSING": "قيد المعالجة",
@@ -529,8 +558,6 @@
       "CANCELED": "ملغي",
       "DONE": "مكتمل"
     },
-    "LOADING": "جارٍ تحميل الطلبات...",
-    "EMPTY": "لا توجد طلبات",
     "VIEW_DETAILS": "عرض التفاصيل",
     "REVIEW": {
       "CTA": "اكتب رأيك",
