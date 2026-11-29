@@ -1,19 +1,18 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AUTH_CONFIG } from '../config/auth.config';
-import { SessionService } from '../services/session.service';
-
-/**
- * Allows only logged-in admins.
- * Guests go to login (with a returnUrl); logged-in non-admins see the "not authorized" page.
- */
+import { AUTH_CONFIG, DEFAULT_AUTH_CONFIG } from '../config/auth.config';
+import { readAuthSnapshot } from '../utils/cookie-auth';
+ 
 export const adminGuard: CanActivateFn = (_route, state) => {
   const router = inject(Router);
-  const session = inject(SessionService);
-  const { loginRoute, unauthorizedRoute } = inject(AUTH_CONFIG);
+  const config = inject(AUTH_CONFIG, { optional: true }) ?? DEFAULT_AUTH_CONFIG;
 
-  if (!session.isLoggedIn()) {
-    return router.createUrlTree([loginRoute], { queryParams: { returnUrl: state.url } });
+  const auth = readAuthSnapshot(config.tokenCookieName);
+
+  console.log('[adminGuard]', { url: state.url, ...auth });
+
+  if (!auth.loggedIn) {
+    return router.createUrlTree([config.loginRoute], { queryParams: { returnUrl: state.url } });
   }
-  return session.isAdmin() ? true : router.createUrlTree([unauthorizedRoute]);
+  return auth.isAdmin ? true : router.createUrlTree([config.unauthorizedRoute]);
 };

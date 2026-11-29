@@ -20,6 +20,7 @@ import { ArrowRight, TicketPercent } from 'lucide-angular';
 import { filter, map, startWith } from 'rxjs';
 import { SectionTitle } from '../../../../shared/ui/section-title/section-title';
 import { Carousel } from '../../components/carousel/carousel';
+import { PendingPaymentBanner } from '../../components/pending-payment-banner/pending-payment-banner';
 import { ProductCard } from '../../components/product-card/product-card';
 import { Product } from '../../interfaces/home.model/home-model-response';
 import { CartStore } from '../../stores/cart/cart.store';
@@ -34,6 +35,7 @@ import { WishlistStore } from '../../stores/wishlist/wishlist.store';
     SectionTitle,
     ProductCard,
     Carousel,
+    PendingPaymentBanner,
     TranslatePipe,
     DecimalPipe,
     RouterOutlet,

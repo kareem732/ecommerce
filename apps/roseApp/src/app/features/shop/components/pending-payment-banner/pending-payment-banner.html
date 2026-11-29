@@ -1,0 +1,41 @@
+@if (pending(); as p) {
+<div
+  role="status"
+  class="mb-6 flex flex-col gap-3 rounded-xl border border-(--border-default) bg-(--bg-muted) p-4 sm:flex-row sm:items-center sm:justify-between"
+>
+  <div class="flex items-start gap-3">
+    <lucide-angular
+      [img]="creditCard"
+      [size]="20"
+      class="mt-0.5 shrink-0 text-(--text-accent)"
+      aria-hidden="true"
+    />
+    <div>
+      <p class="text-sm font-semibold text-(--text-strong)">
+        {{ 'SHOP.PAYMENT.PENDING_BANNER_TITLE' | translate }}
+      </p>
+      <p class="text-sm text-(--text-secondary)">
+        {{ 'SHOP.PAYMENT.PENDING_BANNER_TEXT' | translate: { number:
+        p.orderId.slice(0, 8).toUpperCase() } }}
+      </p>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <button
+      type="button"
+      class="inline-flex h-9 cursor-pointer items-center justify-center rounded-[10px] bg-(--btn-brand-bg) px-4 text-sm font-medium text-(--btn-brand-text) transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--btn-brand-bg) focus-visible:ring-offset-2"
+      [disabled]="paying()"
+      (click)="pay()"
+    >
+      {{ 'SHOP.PAYMENT.COMPLETE_PAYMENT' | translate }}
+    </button>
+    <a
+      [routerLink]="ordersPath"
+      class="inline-flex h-9 items-center justify-center rounded-[10px] border border-(--border-default) px-4 text-sm font-medium text-(--text-strong) transition-colors hover:bg-(--bg-surface)"
+    >
+      {{ 'SHOP.PAYMENT.VIEW_ORDERS' | translate }}
+    </a>
+  </div>
+</div>
+}

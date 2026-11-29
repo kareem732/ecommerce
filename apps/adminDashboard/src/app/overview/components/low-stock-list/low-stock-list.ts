@@ -5,8 +5,8 @@ import { LowStockProduct } from '../../interfaces/overview.res';
 const CRITICAL_STOCK = 5;
 
 const STOCK_TONE = {
-  critical: 'text-red-600 dark:text-red-400',
-  normal: 'text-[#27272A] dark:text-slate-200',
+  critical: 'text-red-600 dark:text-[var(--ov-red)]',
+  normal: 'text-[#27272A] dark:text-[var(--ov-pink)]',
 };
 
 const toneFor = (stock: number): string =>

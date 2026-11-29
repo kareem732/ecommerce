@@ -35,6 +35,7 @@ import {
     LucideAngularModule,
   ],
   templateUrl: './admin-layout.html',
+  styleUrl: './admin-layout.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'block h-dvh w-full',

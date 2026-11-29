@@ -14,6 +14,18 @@ li:nth-child(3) {
   background: linear-gradient(to right, #91440040, #9144001a);
 }
 
-:host-context(.dark) li:nth-child(n + 4) {
-  background: #1e293b;
+:host-context(.dark) li {
+  background: var(--ov-pink-faint);
+}
+
+:host-context(.dark) li:nth-child(1) {
+  background: linear-gradient(to right, var(--ov-red-soft), var(--ov-red-faint));
+}
+
+:host-context(.dark) li:nth-child(2) {
+  background: linear-gradient(to right, var(--ov-pink-soft), var(--ov-pink-faint));
+}
+
+:host-context(.dark) li:nth-child(3) {
+  background: linear-gradient(to right, var(--ov-pink-faint), transparent);
 }
