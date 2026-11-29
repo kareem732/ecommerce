@@ -30,6 +30,30 @@
       "PROFILE": "Profile",
       "LOGOUT": "Log out"
     },
+    "ACCOUNT": {
+      "CHANGE_PASSWORD": {
+        "TITLE": "Change Password",
+        "CURRENT": "Old Password",
+        "NEW": "New Password",
+        "CONFIRM": "Confirm New Password",
+        "SUBMIT": "Change Password",
+        "SUCCESS": "Your password has been changed successfully.",
+        "BREADCRUMB": {
+          "ARIA": "Breadcrumb",
+          "DASHBOARD": "Dashboard",
+          "SETTINGS": "Account Settings",
+          "CHANGE_PASSWORD": "Change Password"
+        },
+        "ERRORS": {
+          "CURRENT_REQUIRED": "Please enter your current password.",
+          "NEW_REQUIRED": "Please enter a new password.",
+          "NEW_WEAK": "Password must be at least 8 characters and include a letter and a number.",
+          "CONFIRM_REQUIRED": "Please confirm your new password.",
+          "MISMATCH": "Passwords do not match.",
+          "FAILED": "Couldn't change your password. Please try again."
+        }
+      }
+    },
     "THEME_TOGGLE": "Toggle dark mode",
     "OVERVIEW": {
       "TOTAL_PRODUCTS": "Total products",
