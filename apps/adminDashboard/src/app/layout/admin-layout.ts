@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ToastHost } from '@org/ui';
 import { LoginService, SessionService } from '@org/auth-service';
 import { LanguageEnum, LanguageService } from '@org/shared-i18n';
 import { ThemeService } from '@org/theme';
@@ -18,10 +19,10 @@ import {
 } from 'lucide-angular';
 import {
   ADMIN_NAV_ITEMS,
+  CHANGE_PASSWORD_ROUTE,
   LOGIN_ROUTE,
   ROSE_LOGO,
   STOREFRONT_HOME,
-  STOREFRONT_PROFILE,
 } from './admin-nav';
 
 @Component({
@@ -33,6 +34,7 @@ import {
     RouterLinkActive,
     TranslatePipe,
     LucideAngularModule,
+    ToastHost,
   ],
   templateUrl: './admin-layout.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,7 +56,7 @@ export class AdminLayout {
 
   protected readonly logo = ROSE_LOGO;
   protected readonly storefrontHome = STOREFRONT_HOME;
-  protected readonly profileRoute = STOREFRONT_PROFILE;
+  protected readonly profileRoute = CHANGE_PASSWORD_ROUTE;
 
   protected readonly icons = { EllipsisVertical, Flower2, Languages, LogOut, Menu, Moon, Sun, User };
 

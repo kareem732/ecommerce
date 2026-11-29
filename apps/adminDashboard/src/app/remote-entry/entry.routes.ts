@@ -4,7 +4,7 @@ import { LanguageService, provideI18n } from '@org/shared-i18n';
 import { i18nConfig } from '../i18n.config';
 import { Route } from '@angular/router';
 import { AdminLayout } from '../layout/admin-layout';
-import { AdminRoute } from '../layout/admin-nav';
+import { AdminRoute, CHANGE_PASSWORD_ROUTE } from '../layout/admin-nav';
 
 export const localRoutes: Route[] = [
   {
@@ -22,6 +22,13 @@ export const localRoutes: Route[] = [
       {
         path: AdminRoute.Products,
         loadComponent: () => import('../features/products/products').then((m) => m.Products),
+      },
+      {
+        path: CHANGE_PASSWORD_ROUTE,
+        loadComponent: () =>
+          import('../features/account/pages/change-password/change-password').then(
+            (m) => m.ChangePassword,
+          ),
       },
     ],
   },
