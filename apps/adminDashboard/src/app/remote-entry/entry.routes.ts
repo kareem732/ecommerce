@@ -1,10 +1,11 @@
-import { provideHttpClient } from '@angular/common/http';
+import { Dialog } from '@angular/cdk/dialog';
+import { provideHttpClient, withRequestsMadeViaParent } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { LanguageService, provideI18n } from '@org/shared-i18n';
 import { i18nConfig } from '../i18n.config';
 import { Route } from '@angular/router';
 import { AdminLayout } from '../layout/admin-layout';
-import { AdminRoute, CHANGE_PASSWORD_ROUTE } from '../layout/admin-nav';
+import { ADMIN_ACCOUNT_ROUTES, AdminRoute } from '../layout/admin-nav';
 
 export const localRoutes: Route[] = [
   {
@@ -32,7 +33,12 @@ export const localRoutes: Route[] = [
         loadComponent: () => import('../features/products/products').then((m) => m.Products),
       },
       {
-        path: CHANGE_PASSWORD_ROUTE,
+        path: ADMIN_ACCOUNT_ROUTES.PROFILE,
+        pathMatch: 'full',
+        loadComponent: () => import('../features/account/pages/profile/profile').then((m) => m.Profile),
+      },
+      {
+        path: ADMIN_ACCOUNT_ROUTES.CHANGE_PASSWORD_ROUTE,
         loadComponent: () =>
           import('../features/account/pages/change-password/change-password').then(
             (m) => m.ChangePassword,
@@ -49,7 +55,7 @@ export const localRoutes: Route[] = [
 export const remoteRoutes: Route[] = [
   {
     path: '',
-    providers: [provideHttpClient(), provideI18n(i18nConfig)],
+    providers: [provideHttpClient(withRequestsMadeViaParent()), provideI18n(i18nConfig), Dialog],
     resolve: { language: () => inject(LanguageService).initialize() },
     children: localRoutes,
   },

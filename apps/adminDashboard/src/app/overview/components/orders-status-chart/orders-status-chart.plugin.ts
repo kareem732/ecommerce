@@ -13,8 +13,9 @@ export const percentBadges: Plugin<'doughnut'> = {
       if (!value) return;
 
       const mid = (arc.startAngle + arc.endAngle) / 2;
-      const rawX = arc.x + Math.cos(mid) * arc.outerRadius;
-      const rawY = arc.y + Math.sin(mid) * arc.outerRadius;
+      const ringMiddle = (arc.innerRadius + arc.outerRadius) / 2;
+      const rawX = arc.x + Math.cos(mid) * ringMiddle;
+      const rawY = arc.y + Math.sin(mid) * ringMiddle;
       const x = Math.min(Math.max(rawX, BADGE_RADIUS), width - BADGE_RADIUS);
       const y = Math.min(Math.max(rawY, BADGE_RADIUS), height - BADGE_RADIUS);
 

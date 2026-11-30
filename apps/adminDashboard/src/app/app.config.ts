@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { LanguageService, provideI18n } from '@org/shared-i18n';
 import { i18nConfig } from './i18n.config';
 import {
@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { appRoutes } from './app.routes';
-import { provideAuth } from '@org/auth-service';
+import { authInterceptor, errorInterceptor, provideAuth } from '@org/auth-service';
 import { environment } from '../environments/environment';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
@@ -17,7 +17,7 @@ import Aura from '@primeuix/themes/aura';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
     provideI18n(i18nConfig),
     provideAppInitializer(() => inject(LanguageService).initialize()),
     // Needed when running standalone; inside the shell, auth comes from the shell root.
