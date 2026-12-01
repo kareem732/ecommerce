@@ -2,8 +2,8 @@ import { inject, Injectable } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
 import { Overlay } from '@angular/cdk/overlay';
 import { firstValueFrom } from 'rxjs';
-import { ConfirmationDialog } from '../ui/confirmation-dialog/confirmation-dialog';
-import { ConfirmationDialogData } from '../ui/confirmation-dialog/confirmation-dialog.model';
+import { ConfirmationDialog } from './confirmation-dialog';
+import { ConfirmationDialogData } from './confirmation-dialog.model';
 
 export interface ConfirmOptions {
   lockScroll?: boolean;
@@ -27,7 +27,7 @@ export class ConfirmationDialogService {
           variant: 'danger',
           ...data,
         },
-        backdropClass: 'app-dialog-backdrop',
+        backdropClass: ['app-dialog-backdrop', 'bg-black/40'],
         autoFocus: false,
         disableClose: true,
         scrollStrategy: lockScroll

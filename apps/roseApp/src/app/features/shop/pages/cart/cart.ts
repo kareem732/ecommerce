@@ -12,7 +12,7 @@ import {
   Star,
   Trash2,
 } from 'lucide-angular';
-import { ConfirmationDialogService } from '../../../../shared/business/confirmation-dialog.service';
+import { ConfirmationDialogService } from '@org/ui';
 import { finalPrice } from '../../../../shared/utils/product-price';
 import { CartItem } from '../../interfaces/cart.model/cart.model';
 import { CartStore } from '../../stores/cart/cart.store';

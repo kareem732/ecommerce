@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { providePrimeNG } from 'primeng/config';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ConfirmationDialogService } from '../../../../../shared/business/confirmation-dialog.service';
+import { ConfirmationDialogService } from '@org/ui';
 import { GoogleMapsLoader } from '../../../../../shared/business/google-maps-loader.service';
 import { makeAddressLike } from '../../../../../shared/utils/testing/address.fixtures';
 import { toAddressRequest, toUpdateRequest } from '../../../utils/address.mapper';

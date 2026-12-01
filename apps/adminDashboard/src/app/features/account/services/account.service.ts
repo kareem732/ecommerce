@@ -3,19 +3,8 @@ import { Injectable, inject } from '@angular/core';
 import { ApiResponse, AuthUser } from '@org/auth-service';
 import { Observable, map } from 'rxjs';
 import AccountEndPoint from '../enums/account-endpoints';
-import { ChangePasswordRequest } from '../interfaces/change-password.models';
+import { AccountProfile, ChangePasswordRequest, ProfileChanges } from '../interfaces/change-password.models';
 
-export interface AccountProfile extends AuthUser {
-  photo: string | null;
-  updatedAt?: string;
-}
-
-export interface ProfileChanges {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  photo?: string;
-}
 
 @Injectable({ providedIn: 'root' })
 export class AccountService {

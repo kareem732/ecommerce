@@ -1,9 +1,8 @@
-import { Dialog } from '@angular/cdk/dialog';
-import { Overlay } from '@angular/cdk/overlay';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { LoginService, NotificationService, SessionService } from '@org/auth-service';
+import { ConfirmationDialogService } from '@org/ui';
 import { of } from 'rxjs';
 import { AccountProfile, AccountService } from '../../services/account.service';
 import { Profile } from './profile';
@@ -15,25 +14,27 @@ describe('Admin account profile', () => {
     emailVerified: true, phoneVerified: true, role: 'ADMIN',
   };
   const updateProfile = vi.fn();
-  const openDialog = vi.fn();
+  const confirm = vi.fn();
+  const deleteAccount = vi.fn();
   let fixture: ComponentFixture<Profile>;
 
   beforeEach(async () => {
     updateProfile.mockReset().mockReturnValue(of(user));
-    openDialog.mockReset().mockReturnValue({ closed: of(false) });
+    confirm.mockReset().mockResolvedValue(false);
+    deleteAccount.mockReset().mockReturnValue(of(null));
     await TestBed.configureTestingModule({
       imports: [Profile],
       providers: [
         provideRouter([]),
         provideTranslateService(),
-        { provide: AccountService, useValue: { getProfile: () => of(user), updateProfile } },
+        { provide: AccountService, useValue: { getProfile: () => of(user), updateProfile, deleteAccount } },
         { provide: SessionService, useValue: { setUser: vi.fn() } },
         { provide: LoginService, useValue: { logout: vi.fn() } },
         { provide: NotificationService, useValue: { success: vi.fn(), error: vi.fn() } },
-        { provide: Dialog, useValue: { open: openDialog } },
-        { provide: Overlay, useValue: { scrollStrategies: { block: vi.fn() } } },
+        { provide: ConfirmationDialogService, useValue: { confirm } },
       ],
     }).compileComponents();
+    vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     fixture = TestBed.createComponent(Profile);
     fixture.detectChanges();
   });
@@ -50,11 +51,15 @@ describe('Admin account profile', () => {
     expect(updateProfile).toHaveBeenCalledWith({ firstName: 'Jane', lastName: 'Doe', phone: '123' });
   });
 
-  it('sizes the confirmation overlay for narrow screens without deleting on cancel', async () => {
+  it('does not delete the account when confirmation is cancelled', async () => {
     await (fixture.componentInstance as unknown as { deleteAccount(): Promise<void> }).deleteAccount();
-    expect(openDialog).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
-      width: expect.any(String),
-      maxWidth: expect.any(String),
-    }));
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(deleteAccount).not.toHaveBeenCalled();
+  });
+
+  it('deletes the account after confirmation', async () => {
+    confirm.mockResolvedValue(true);
+    await (fixture.componentInstance as unknown as { deleteAccount(): Promise<void> }).deleteAccount();
+    expect(deleteAccount).toHaveBeenCalledOnce();
   });
 });
