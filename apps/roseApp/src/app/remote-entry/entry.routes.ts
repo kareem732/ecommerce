@@ -7,7 +7,7 @@ import { authInterceptor, errorInterceptor, provideAuth } from '@org/auth-servic
 import { environment } from '../../environments/environment';
 import { loadingInterceptor } from '../core/interceptors/loading.interceptor';
 import { Dialog } from '@angular/cdk/dialog';
-import { ConfirmationDialogService } from '../shared/business/confirmation-dialog.service';
+import { ConfirmationDialogService } from '@org/ui';
 import { RemoteEntry } from './entry';
 
 export const localRoutes: Route[] = [

@@ -26,7 +26,7 @@ import {
   Trash2,
   X,
 } from 'lucide-angular';
-import { ConfirmationDialogService } from '../../shared/business/confirmation-dialog.service';
+import { ConfirmationDialogService } from '@org/ui';
 import { NotificationItem } from './notifications.models';
 import { NotificationsStore } from './notifications.store';
 

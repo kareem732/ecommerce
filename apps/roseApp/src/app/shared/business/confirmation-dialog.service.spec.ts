@@ -2,8 +2,7 @@ import { Dialog } from '@angular/cdk/dialog';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ConfirmationDialog } from '../ui/confirmation-dialog/confirmation-dialog';
-import { ConfirmationDialogService } from './confirmation-dialog.service';
+import { ConfirmationDialog, ConfirmationDialogService } from '@org/ui';
 
 describe('ConfirmationDialogService', () => {
   let open: ReturnType<typeof vi.fn>;

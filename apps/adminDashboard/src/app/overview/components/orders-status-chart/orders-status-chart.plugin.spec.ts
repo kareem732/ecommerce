@@ -15,6 +15,7 @@ const arc = (startAngle: number, endAngle: number) => ({
   endAngle,
   x: 100,
   y: 100,
+  innerRadius: 40,
   outerRadius: 80,
 });
 
@@ -61,6 +62,13 @@ describe('percentBadges plugin', () => {
     expect(x).toBeLessThanOrEqual(200);
     expect(y).toBeGreaterThanOrEqual(0);
     expect(y).toBeLessThanOrEqual(200);
+  });
+
+  it('places the badge on the outer edge of its doughnut segment', () => {
+    const ctx = draw([50]);
+    const [x, y] = ctx.arc.mock.calls[0];
+    expect(x).toBeCloseTo(100 + Math.cos(0.5) * 80);
+    expect(y).toBeCloseTo(100 + Math.sin(0.5) * 80);
   });
 
   it('draws nothing when every segment is zero', () => {

@@ -1,7 +1,9 @@
 .period-btn {
   cursor: pointer;
-  font: 400 14px/1 Inter, ui-sans-serif, system-ui, sans-serif;
-  text-align: right;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: start;
   color: #969696;
 
   &:hover,

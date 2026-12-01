@@ -12,7 +12,6 @@ import {
   Languages,
   LogOut,
   LucideAngularModule,
-  Menu,
   Moon,
   Sun,
   User,
@@ -22,7 +21,8 @@ import {
   PROFILE_ROUTE,
   LOGIN_ROUTE,
   ROSE_LOGO,
-  STOREFRONT_HOME,
+  storefrontHomeUrl,
+  ADMIN_ACCOUNT_ROUTES
 } from './admin-nav';
 
 @Component({
@@ -56,10 +56,10 @@ export class AdminLayout {
   protected readonly navEnd = ADMIN_NAV_ITEMS.slice(2);
 
   protected readonly logo = ROSE_LOGO;
-  protected readonly storefrontHome = STOREFRONT_HOME;
-  protected readonly profileRoute = PROFILE_ROUTE;
+  protected readonly storefrontHome = storefrontHomeUrl(window.location);
+  protected readonly profileRoute = ADMIN_ACCOUNT_ROUTES.PROFILE;
 
-  protected readonly icons = { EllipsisVertical, Flower2, Languages, LogOut, Menu, Moon, Sun, User };
+  protected readonly icons = { EllipsisVertical, Flower2, Languages, LogOut, Moon, Sun, User };
 
   private readonly themeService = inject(ThemeService);
   protected readonly isDark = computed(() => this.themeService.theme() === 'dark');
@@ -82,7 +82,7 @@ export class AdminLayout {
   }
 
   protected openMobileMenu(): void {
-    this.mobileMenuOpen.set(true);
+    this.mobileMenuOpen.update((open) => !open);
   }
 
   protected closeMenus(): void {

@@ -1,0 +1,30 @@
+<main class="grid min-h-dvh place-items-center bg-[var(--bg-page)] px-4 py-8" [dir]="language.direction()">
+  <section class="w-full max-w-md rounded-2xl bg-[var(--bg-surface)] p-5 shadow-sm sm:p-8">
+    <img [src]="logo" alt="Rose" class="mx-auto mb-5 h-20 w-auto object-contain" />
+    <h1 class="mb-6 text-center text-xl font-semibold text-[var(--text-primary)]">
+      {{ 'ADMIN.LOGIN.TITLE' | translate }}
+    </h1>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4" novalidate>
+      <app-input
+        formControlName="username"
+        [label]="'ADMIN.LOGIN.USERNAME' | translate"
+        [error]="form.controls.username.touched && form.controls.username.invalid ? ('ADMIN.LOGIN.REQUIRED' | translate) : ''"
+      />
+      <app-input
+        formControlName="password"
+        type="password"
+        [label]="'ADMIN.LOGIN.PASSWORD' | translate"
+        [error]="form.controls.password.touched && form.controls.password.invalid ? ('ADMIN.LOGIN.REQUIRED' | translate) : ''"
+      />
+      <app-checkbox
+        [label]="'ADMIN.LOGIN.REMEMBER' | translate"
+        [checked]="form.controls.remember.value"
+        (checkedChange)="form.controls.remember.setValue($event)"
+      />
+      @if (error()) {
+        <p role="alert" class="text-sm text-[var(--text-error)]">{{ error() }}</p>
+      }
+      <app-button type="submit" [fullWidth]="true" [loading]="loading()" [label]="'ADMIN.LOGIN.SUBMIT' | translate" />
+    </form>
+  </section>
+</main>

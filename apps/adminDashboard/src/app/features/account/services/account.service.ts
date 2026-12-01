@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { ApiResponse } from '@org/auth-service';
+import { ApiResponse, AuthUser } from '@org/auth-service';
 import { Observable, map } from 'rxjs';
 import AccountEndPoint from '../enums/account-endpoints';
 import { AccountProfile, ChangePasswordRequest, ProfileChanges } from '../interfaces/change-password.models';
@@ -31,6 +31,10 @@ export class AccountService {
         return response.payload.url;
       }),
     );
+  }
+
+  deleteAccount(): Observable<ApiResponse<unknown>> {
+    return this.http.delete<ApiResponse<unknown>>(AccountEndPoint.DELETE_ACCOUNT);
   }
 
   private profileFrom(response: ApiResponse<{ user: AccountProfile }>): AccountProfile {

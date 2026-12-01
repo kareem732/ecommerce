@@ -1,4 +1,5 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { Dialog } from '@angular/cdk/dialog';
 import { inject } from '@angular/core';
 import { LanguageService, provideI18n } from '@org/shared-i18n';
 import { i18nConfig } from '../i18n.config';

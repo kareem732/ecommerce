@@ -28,9 +28,18 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
 
 export const PROFILE_ROUTE = 'account';
 export const CHANGE_PASSWORD_ROUTE = 'account/change-password';
+export const ADMIN_ACCOUNT_ROUTES = {
+  PROFILE: 'account',
+  CHANGE_PASSWORD_ROUTE: 'account/change-password'
+}
+
 
 /** Storefront routes (served by roseApp inside the shell). */
-export const STOREFRONT_HOME = '/shop/home';
+export function storefrontHomeUrl(location: Pick<URL, 'protocol' | 'hostname' | 'port'>): string {
+  return location.port === '4201'
+    ? `${location.protocol}//${location.hostname}:4202/shop/home`
+    : '/shop/home';
+}
 // export const STOREFRONT_PROFILE = '/account/change-password';
 export const LOGIN_ROUTE = '/auth/login';
 

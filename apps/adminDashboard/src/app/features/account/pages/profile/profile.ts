@@ -1,12 +1,13 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { NotificationService, SessionService } from '@org/auth-service';
-import { Button, Input, Phone } from '@org/ui';
-import { CloudUpload, LucideAngularModule, User } from 'lucide-angular';
+import { LoginService, NotificationService, SessionService } from '@org/auth-service';
+import { Button, ConfirmationDialogService, Input, Phone } from '@org/ui';
+import { CloudUpload, LucideAngularModule, Trash2, User } from 'lucide-angular';
 import { switchMap } from 'rxjs';
+import { LOGIN_ROUTE } from '../../../../layout/admin-nav';
 import { AccountService } from '../../services/account.service';
 import { AccountProfile, ProfileChanges } from '../../interfaces/change-password.models';
 
@@ -19,14 +20,17 @@ export class Profile {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly service = inject(AccountService);
   private readonly session = inject(SessionService);
+  private readonly login = inject(LoginService);
+  private readonly router = inject(Router);
+  private readonly confirmDialog = inject(ConfirmationDialogService);
   private readonly notifications = inject(NotificationService);
   private readonly translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly icons = { CloudUpload, User };
   protected readonly profile = signal<AccountProfile | null>(null);
-  protected readonly loading = signal(true);
   protected readonly saving = signal(false);
+  protected readonly deleting = signal(false);
   protected readonly photoPreview = signal<string | null>(null);
   protected readonly photoError = signal('');
   private selectedPhoto: File | null = null;
@@ -42,12 +46,7 @@ export class Profile {
     this.service.getProfile().pipe(takeUntilDestroyed()).subscribe({
       next: (profile) => {
         this.setProfile(profile);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.loading.set(false);
-        this.notifications.error(this.translate.instant('ADMIN.ACCOUNT.PROFILE.LOAD_ERROR'));
-      },
+      }
     });
     this.destroyRef.onDestroy(() => this.clearPreview());
   }
@@ -93,11 +92,26 @@ export class Profile {
         this.clearPreview();
         this.saving.set(false);
         this.notifications.success(this.translate.instant('ADMIN.ACCOUNT.PROFILE.SAVED'));
-      },
-      error: () => {
-        this.saving.set(false);
-        this.notifications.error(this.translate.instant('ADMIN.ACCOUNT.PROFILE.SAVE_ERROR'));
-      },
+      }
+    });
+  }
+
+  protected async deleteAccount(): Promise<void> {
+    if (this.deleting()) return;
+    const confirmed = await this.confirmDialog.confirm({
+      icon: Trash2,
+      message: 'ADMIN.ACCOUNT.DELETE.TITLE',
+      description: 'ADMIN.ACCOUNT.DELETE.DESCRIPTION',
+      confirmText: 'ADMIN.ACCOUNT.DELETE.CONFIRM',
+      cancelText: 'ADMIN.ACCOUNT.DELETE.CANCEL',
+    });
+    if (!confirmed) return;
+    this.deleting.set(true);
+    this.service.deleteAccount().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: () => {
+        this.login.logout();
+        void this.router.navigateByUrl(LOGIN_ROUTE);
+      }
     });
   }
 

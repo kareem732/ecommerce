@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Button, Input } from '@org/ui';
 import { NotificationService } from '@org/auth-service';
@@ -17,7 +18,7 @@ import { STRONG_PASSWORD, fieldsMatch } from '../../utils/password-validators';
 
 @Component({
   selector: 'app-change-password',
-  imports: [ReactiveFormsModule, TranslatePipe, LucideAngularModule, Button, Input],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, LucideAngularModule, Button, Input],
   templateUrl: './change-password.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -8,9 +8,6 @@ export const adminGuard: CanActivateFn = (_route, state) => {
   const config = inject(AUTH_CONFIG, { optional: true }) ?? DEFAULT_AUTH_CONFIG;
 
   const auth = readAuthSnapshot(config.tokenCookieName);
-
-  console.log('[adminGuard]', { url: state.url, ...auth });
-
   if (!auth.loggedIn) {
     return router.createUrlTree([config.loginRoute], { queryParams: { returnUrl: state.url } });
   }

@@ -50,6 +50,8 @@ describe('OrdersStatusChart', () => {
   it('passes the shared options and the badges plugin', () => {
     expect(chart().options()).toBe(OPTIONS);
     expect(chart().plugins()).toEqual([percentBadges]);
+    expect(OPTIONS.rotation).toBe(-180);
+    expect(OPTIONS.layout?.padding).toBe(16);
   });
 
   it('orders the segments completed, canceled, in progress', () => {
@@ -66,6 +68,11 @@ describe('OrdersStatusChart', () => {
       COLORS.canceled,
       COLORS.inProgress,
     ]);
+    expect(COLORS).toEqual({
+      completed: '#00bd87',
+      inProgress: '#2d7cf6',
+      canceled: '#e52729',
+    });
   });
 
   it('renders a legend row per status in the legend order', () => {

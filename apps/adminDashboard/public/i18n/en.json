@@ -16,6 +16,15 @@
     "GREETING": "Welcome {{name}} 👋"
   },
   "ADMIN": {
+    "LOGIN": {
+      "TITLE": "Admin sign in",
+      "USERNAME": "Username",
+      "PASSWORD": "Password",
+      "REMEMBER": "Remember me",
+      "REQUIRED": "This field is required.",
+      "SUBMIT": "Sign in",
+      "ERROR": "Couldn't sign in. Please try again."
+    },
     "PREVIEW_WEBSITE": "Preview website",
     "MAIN_NAV": "Main navigation",
     "NAV": {
@@ -145,7 +154,7 @@
     "TITLE": "This page does not exist.",
     "DESCRIPTION": "We couldn’t find the page you are looking for, please make sure you are in the right path."
   },
-    "SERVER_ERROR": {
+  "SERVER_ERROR": {
     "TITLE": "Oops, something went wrong!",
     "DESCRIPTION": "Something unexpected happened, please refresh the page or try again shortly."
   }

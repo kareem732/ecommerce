@@ -8,9 +8,7 @@
 
   <h1 class="mb-5 text-lg font-semibold text-[var(--text-heading)]">{{ 'ADMIN.ACCOUNT.PROFILE.TITLE' | translate }}</h1>
 
-  @if (loading()) {
-  <p role="status" class="text-sm text-[var(--text-secondary)]">{{ 'ADMIN.ACCOUNT.PROFILE.LOADING' | translate }}</p>
-  } @else if (profile()) {
+  @if (profile()) {
   <form [formGroup]="form" (ngSubmit)="save()" class="rounded-xl bg-[var(--bg-surface)] p-4 sm:p-6" novalidate>
     <div class="mb-5 flex items-center gap-4">
       <label
@@ -53,6 +51,8 @@
 
     <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-center justify-between gap-4 sm:justify-start">
+        <button type="button" class="text-sm text-red-600 hover:underline focus-visible:underline"
+          [disabled]="deleting()" (click)="deleteAccount()">{{ 'ADMIN.ACCOUNT.PROFILE.DELETE' | translate }}</button>
         <a [routerLink]="['change-password']" class="text-sm hover:underline focus-visible:underline">{{
           'ADMIN.ACCOUNT.CHANGE_PASSWORD.TITLE' | translate }}</a>
       </div>
