@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal, computed } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ConfirmationDialogService } from '../../../../shared/business/confirmation-dialog.service';
+import { ConfirmationDialogService } from '@org/ui';
 import { makeProduct } from '../../../../shared/utils/testing/product.fixtures';
 import { provideTranslateTesting,useEnglish} from '../../../../shared/utils/testing/translate.testing';
 import { WishlistItem} from '../../interfaces/wishlist.model/wishlist-response';

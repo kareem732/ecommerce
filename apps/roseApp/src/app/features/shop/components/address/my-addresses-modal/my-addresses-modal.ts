@@ -13,7 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Button } from '@org/ui';
 import { Trash2 } from 'lucide-angular';
 import { Dialog } from 'primeng/dialog';
-import { ConfirmationDialogService } from '../../../../../shared/business/confirmation-dialog.service';
+import { ConfirmationDialogService } from '@org/ui';
 import { toAddressRequest, toUpdateRequest } from '../../../utils/address.mapper';
 import { AddressDraft, AddressLike } from '../../../interfaces/address.model/address.types';
 import { AddressStore } from '../../../stores/address/address.store';

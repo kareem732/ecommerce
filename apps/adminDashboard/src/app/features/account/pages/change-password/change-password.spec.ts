@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup } from '@angular/forms';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { NotificationService } from '@org/auth-service';
 import { of } from 'rxjs';
@@ -27,6 +28,7 @@ describe('ChangePassword', () => {
     await TestBed.configureTestingModule({
       imports: [ChangePassword],
       providers: [
+        provideRouter([]),
         provideTranslateService(),
         { provide: AccountService, useValue: { changePassword } },
         { provide: NotificationService, useValue: notifications },

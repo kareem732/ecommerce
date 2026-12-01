@@ -3,7 +3,7 @@ import { signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { OverlayModule, CdkOverlayOrigin } from '@angular/cdk/overlay';
-import { ConfirmationDialogService } from '../../shared/business/confirmation-dialog.service';
+import { ConfirmationDialogService } from '@org/ui';
 import { NotificationItem, NotificationMetadata } from './notifications.models';
 import { NotificationsPanel } from './notifications-panel';
 import { NotificationsStore } from './notifications.store';

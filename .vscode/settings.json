@@ -1,0 +1,7 @@
+{
+    "i18n-ally-next.localesPaths": [
+        "packages/shared/i18n",
+        "apps/adminDashboard/public/i18n",
+        "apps/roseApp/public/i18n"
+    ]
+}

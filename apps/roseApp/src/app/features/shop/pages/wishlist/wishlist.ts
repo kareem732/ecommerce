@@ -11,7 +11,7 @@ import {
   Star,
   Trash2,
 } from 'lucide-angular';
-import { ConfirmationDialogService } from '../../../../shared/business/confirmation-dialog.service';
+import { ConfirmationDialogService } from '@org/ui';
 import { finalPrice, hasDiscount, isOutOfStock } from '../../../../shared/utils/product-price';
 import { Product } from '../../interfaces/home.model/home-model-response';
 import { filtersToQueryParams, SIMILAR_TO_PARAM, similarProductFilters } from '../../utils/product-filters';

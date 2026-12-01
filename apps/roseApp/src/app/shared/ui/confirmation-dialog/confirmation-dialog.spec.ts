@@ -1,26 +1,20 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Trash2 } from 'lucide-angular';
+import { LanguageService } from '@org/shared-i18n';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { provideTranslateTesting,useEnglish} from '../../utils/testing/translate.testing';
-import { ConfirmationDialog } from './confirmation-dialog';
-import { ConfirmationDialogData } from './confirmation-dialog.model';
+import { ConfirmationDialog, ConfirmationDialogData } from '@org/ui';
 
 describe('ConfirmationDialog', () => {
   let fixture: ComponentFixture<ConfirmationDialog>;
   let element: HTMLElement;
   let close: ReturnType<typeof vi.fn>;
+  let dialogData: ConfirmationDialogData;
 
   const render = (data: Partial<ConfirmationDialogData> = {}) => {
-    TestBed.overrideProvider(DIALOG_DATA, {
-      useValue: {
-        message: 'Are you sure?',
-        confirmText: 'Yes',
-        cancelText: 'No',
-        variant: 'danger',
-        ...data,
-      },
-    });
+    Object.assign(dialogData, data);
     fixture = TestBed.createComponent(ConfirmationDialog);
     element = fixture.nativeElement;
     fixture.detectChanges();
@@ -31,12 +25,14 @@ describe('ConfirmationDialog', () => {
 
   beforeEach(async () => {
     close = vi.fn();
+    dialogData = { message: 'Are you sure?', confirmText: 'Yes', cancelText: 'No', variant: 'danger' };
     await TestBed.configureTestingModule({
       imports: [ConfirmationDialog],
       providers: [
         provideTranslateTesting(),
-        { provide: DIALOG_DATA, useValue: {} },
+        { provide: DIALOG_DATA, useValue: dialogData },
         { provide: DialogRef, useValue: { close } },
+        { provide: LanguageService, useValue: { isRTL: signal(false) } },
       ],
     }).compileComponents();
     useEnglish();
