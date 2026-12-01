@@ -26,6 +26,7 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { path: AdminRoute.Products, labelKey: 'ADMIN.NAV.PRODUCTS', icon: Package },
 ];
 
+export const PROFILE_ROUTE = 'account';
 export const CHANGE_PASSWORD_ROUTE = 'account/change-password';
 
 /** Storefront routes (served by roseApp inside the shell). */

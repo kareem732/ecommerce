@@ -31,6 +31,34 @@
       "LOGOUT": "Log out"
     },
     "ACCOUNT": {
+      "PROFILE": {
+        "TITLE": "Account Settings",
+        "LOADING": "Loading your account...",
+        "LOAD_ERROR": "Couldn't load your account. Please try again.",
+        "UPLOAD": "Upload Photo",
+        "UPLOAD_HINT": "You can upload a .jpg, .png, or .gif photo with max size of 5MB.",
+        "PHOTO_ALT": "Profile photo",
+        "PHOTO_ERROR": "Choose a JPG, PNG, or GIF image under 5MB.",
+        "FIRST_NAME": "First name",
+        "LAST_NAME": "Last name",
+        "EMAIL": "Email",
+        "PHONE": "Phone",
+        "GENDER": "Gender",
+        "MALE": "Male",
+        "FEMALE": "Female",
+        "REQUIRED": "This field is required.",
+        "SAVE": "Save Changes",
+        "SAVED": "Your account was updated.",
+        "SAVE_ERROR": "Couldn't save your changes. Please try again.",
+        "DELETE": "Delete My Account",
+        "DELETE_ERROR": "Couldn't delete your account. Please try again."
+      },
+      "DELETE": {
+        "TITLE": "Are you sure you want to delete your account?",
+        "DESCRIPTION": "This action is permanent and cannot be undone.",
+        "CANCEL": "No, keep it",
+        "CONFIRM": "Yes, delete"
+      },
       "CHANGE_PASSWORD": {
         "TITLE": "Change Password",
         "CURRENT": "Old Password",

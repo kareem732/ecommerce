@@ -19,7 +19,7 @@ import {
 } from 'lucide-angular';
 import {
   ADMIN_NAV_ITEMS,
-  CHANGE_PASSWORD_ROUTE,
+  PROFILE_ROUTE,
   LOGIN_ROUTE,
   ROSE_LOGO,
   STOREFRONT_HOME,
@@ -57,7 +57,7 @@ export class AdminLayout {
 
   protected readonly logo = ROSE_LOGO;
   protected readonly storefrontHome = STOREFRONT_HOME;
-  protected readonly profileRoute = CHANGE_PASSWORD_ROUTE;
+  protected readonly profileRoute = PROFILE_ROUTE;
 
   protected readonly icons = { EllipsisVertical, Flower2, Languages, LogOut, Menu, Moon, Sun, User };
 

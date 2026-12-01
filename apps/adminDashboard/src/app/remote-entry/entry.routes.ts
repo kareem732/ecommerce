@@ -1,10 +1,11 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { LanguageService, provideI18n } from '@org/shared-i18n';
 import { i18nConfig } from '../i18n.config';
 import { Route } from '@angular/router';
 import { AdminLayout } from '../layout/admin-layout';
-import { AdminRoute, CHANGE_PASSWORD_ROUTE } from '../layout/admin-nav';
+import { AdminRoute, CHANGE_PASSWORD_ROUTE, PROFILE_ROUTE } from '../layout/admin-nav';
+import { authInterceptor, errorInterceptor } from '@org/auth-service';
 
 export const localRoutes: Route[] = [
   {
@@ -32,6 +33,11 @@ export const localRoutes: Route[] = [
         loadComponent: () => import('../features/products/products').then((m) => m.Products),
       },
       {
+        path: PROFILE_ROUTE,
+        pathMatch: 'full',
+        loadComponent: () => import('../features/account/pages/profile/profile').then((m) => m.Profile),
+      },
+      {
         path: CHANGE_PASSWORD_ROUTE,
         loadComponent: () =>
           import('../features/account/pages/change-password/change-password').then(
@@ -49,7 +55,10 @@ export const localRoutes: Route[] = [
 export const remoteRoutes: Route[] = [
   {
     path: '',
-    providers: [provideHttpClient(), provideI18n(i18nConfig)],
+    providers: [
+      provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
+      provideI18n(i18nConfig),
+    ],
     resolve: { language: () => inject(LanguageService).initialize() },
     children: localRoutes,
   },

@@ -1,0 +1,64 @@
+<div class="w-full px-1 pb-6 sm:px-4 lg:px-5">
+  <nav class="mb-6 flex items-center gap-2 text-xs text-[var(--text-secondary)]" aria-label="Breadcrumb">
+    <a routerLink="../overview" class="hover:underline">{{ 'ADMIN.ACCOUNT.CHANGE_PASSWORD.BREADCRUMB.DASHBOARD' |
+      translate }}</a>
+    <span aria-hidden="true">›</span>
+    <span class="text-[var(--color-primary)]">{{ 'ADMIN.ACCOUNT.PROFILE.TITLE' | translate }}</span>
+  </nav>
+
+  <h1 class="mb-5 text-lg font-semibold text-[var(--text-heading)]">{{ 'ADMIN.ACCOUNT.PROFILE.TITLE' | translate }}</h1>
+
+  @if (loading()) {
+  <p role="status" class="text-sm text-[var(--text-secondary)]">{{ 'ADMIN.ACCOUNT.PROFILE.LOADING' | translate }}</p>
+  } @else if (profile()) {
+  <form [formGroup]="form" (ngSubmit)="save()" class="rounded-xl bg-[var(--bg-surface)] p-4 sm:p-6" novalidate>
+    <div class="mb-5 flex items-center gap-4">
+      <label
+        class="relative block size-20 shrink-0 cursor-pointer rounded-full focus-within:ring-2 focus-within:ring-[var(--color-primary)]"
+        [attr.aria-label]="'ADMIN.ACCOUNT.PROFILE.UPLOAD' | translate">
+        @if (photoPreview() || profile()?.photo; as photo) {
+        <img [src]="photo" [alt]="'ADMIN.ACCOUNT.PROFILE.PHOTO_ALT' | translate"
+          class="size-full rounded-full object-cover" />
+        } @else {
+        <span
+          class="grid size-full place-items-center rounded-full bg-[var(--bg-page)] text-[var(--text-secondary)]"><lucide-icon
+            [img]="icons.User" [size]="34" aria-hidden="true" /></span>
+        }
+        <span
+          class="absolute -bottom-1 end-0 grid size-7 place-items-center rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)]"
+          aria-hidden="true"><lucide-icon [img]="icons.CloudUpload" [size]="15" /></span>
+        <input type="file" class="sr-only" accept="image/jpeg,image/png,image/gif" (change)="onPhotoSelected($event)" />
+      </label>
+      <div>
+        <p class="text-sm font-semibold">{{ 'ADMIN.ACCOUNT.PROFILE.UPLOAD' | translate }}</p>
+        <p class="mt-1 text-xs text-[var(--text-secondary)]">{{ 'ADMIN.ACCOUNT.PROFILE.UPLOAD_HINT' | translate }}</p>
+      </div>
+    </div>
+    @if (photoError()) { <p role="alert" class="mb-3 text-sm text-red-600">{{ photoError() }}</p> }
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <app-input formControlName="firstName" [label]="'ADMIN.ACCOUNT.PROFILE.FIRST_NAME' | translate"
+        [error]="form.controls.firstName.touched && form.controls.firstName.invalid ? ('ADMIN.ACCOUNT.PROFILE.REQUIRED' | translate) : ''" />
+      <app-input formControlName="lastName" [label]="'ADMIN.ACCOUNT.PROFILE.LAST_NAME' | translate"
+        [error]="form.controls.lastName.touched && form.controls.lastName.invalid ? ('ADMIN.ACCOUNT.PROFILE.REQUIRED' | translate) : ''" />
+    </div>
+    <div class="mt-4"><app-input formControlName="email" type="email"
+        [label]="'ADMIN.ACCOUNT.PROFILE.EMAIL' | translate" /></div>
+    <div class="mt-4"><app-phone formControlName="phone" [label]="'ADMIN.ACCOUNT.PROFILE.PHONE' | translate" /></div>
+    <div class="mt-4 flex flex-col gap-1.5">
+      <span class="text-sm text-[var(--text-secondary)]">{{ 'ADMIN.ACCOUNT.PROFILE.GENDER' | translate }}</span>
+      <p class="rounded-md bg-[var(--bg-page)] px-3 py-2.5 text-sm text-[var(--text-secondary)]">{{
+        ('ADMIN.ACCOUNT.PROFILE.' + profile()?.gender) | translate }}</p>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center justify-between gap-4 sm:justify-start">
+        <a [routerLink]="['change-password']" class="text-sm hover:underline focus-visible:underline">{{
+          'ADMIN.ACCOUNT.CHANGE_PASSWORD.TITLE' | translate }}</a>
+      </div>
+      <app-button type="submit" class="w-full sm:w-auto sm:min-w-40" [fullWidth]="true" [loading]="saving()"
+        [label]="'ADMIN.ACCOUNT.PROFILE.SAVE' | translate" />
+    </div>
+  </form>
+  }
+</div>
