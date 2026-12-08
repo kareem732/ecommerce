@@ -28,6 +28,43 @@
       "SUBMIT": "Sign in",
       "ERROR": "Couldn't sign in. Please try again."
     },
+    "CATEGORIES": {
+      "TITLE": "All Categories",
+      "ADD": "Add a new category",
+      "SEARCH_PLACEHOLDER": "Search...",
+      "COUNT": "{{count}} products",
+      "EMPTY": "No categories found",
+      "CREATED": "Category added successfully",
+      "UPDATED": "Category updated successfully",
+      "COLUMNS": {
+        "NAME": "Name",
+        "PRODUCTS": "Products"
+      },
+      "ACTIONS": {
+        "EDIT": "Edit",
+        "DELETE": "Delete"
+      },
+      "DELETE_CONFIRM": "Are you sure you want to delete \"{{title}}\"?",
+      "CONFIRM_YES": "Delete",
+      "CANCEL": "Cancel",
+      "LOAD_FAILED": "Couldn't load the category. Please try again.",
+      "BACK": "Back",
+      "FORM": {
+        "ADD_TITLE": "Add a New Category",
+        "ADD_SUBMIT": "Add Category",
+        "UPDATE_TITLE": "Update Category: {{title}}",
+        "UPDATE_SUBMIT": "Update Category",
+        "NAME": "Name",
+        "NAME_PLACEHOLDER": "Enter category name",
+        "IMAGE": "Category Image",
+        "UPLOAD_FILE": "Upload file",
+        "VIEW_IMAGE": "View category image",
+        "ERRORS": {
+          "REQUIRED": "This field is required.",
+          "FILE_TOO_LARGE": "The image must be under 5MB."
+        }
+      }
+    },
     "PREVIEW_WEBSITE": "Preview website",
     "MAIN_NAV": "Main navigation",
     "NAV": {

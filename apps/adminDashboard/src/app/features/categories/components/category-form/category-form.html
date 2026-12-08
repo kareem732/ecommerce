@@ -1,0 +1,39 @@
+<form class="flex flex-col gap-5" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <app-input
+    formControlName="title"
+    [label]="'ADMIN.CATEGORIES.FORM.NAME' | translate"
+    [placeholder]="'ADMIN.CATEGORIES.FORM.NAME_PLACEHOLDER' | translate"
+    [error]="errorOf('title')"
+  />
+
+  @if (isEdit()) {
+    @if (category()?.image) {
+      <div class="flex flex-wrap justify-end gap-3">
+        <button
+          type="button"
+          class="inline-flex w-auto cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-default)] bg-transparent px-3 py-1.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-600/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          (click)="onViewImage()"
+        >
+          <lucide-icon [img]="ImageIcon" [size]="16" aria-hidden="true" />
+          {{ 'ADMIN.CATEGORIES.FORM.VIEW_IMAGE' | translate }}
+        </button>
+      </div>
+    }
+  } @else {
+    <app-upload
+      formControlName="image"
+      [label]="'ADMIN.CATEGORIES.FORM.IMAGE' | translate"
+      [buttonLabel]="'ADMIN.CATEGORIES.FORM.UPLOAD_FILE' | translate"
+      [accept]="accept"
+      [error]="errorOf('image')"
+    />
+  }
+
+  <button
+    type="submit"
+    class="mt-4 w-full cursor-pointer rounded-[0.625rem] border-0 bg-[var(--color-primary,#cd2e33)] px-5 py-3.5 font-semibold text-white transition-opacity hover:not-disabled:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#cd2e33)] disabled:cursor-not-allowed disabled:opacity-60"
+    [disabled]="submitting()"
+  >
+    {{ submitLabel() | translate }}
+  </button>
+</form>

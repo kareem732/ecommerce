@@ -1,0 +1,9 @@
+<section class="flex flex-col gap-6">
+  <h1 class="m-0 text-2xl font-bold text-[var(--text-primary)]">
+    {{ 'ADMIN.CATEGORIES.FORM.ADD_TITLE' | translate }}
+  </h1>
+
+  <div class="rounded-xl bg-[var(--bg-surface)] p-6">
+    <app-category-form [submitting]="store.submitting()" (submitted)="onSubmit($event)" />
+  </div>
+</section>

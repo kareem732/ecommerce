@@ -1,0 +1,30 @@
+<section class="flex flex-col gap-6">
+  @if (store.categoryError()) {
+    <div
+      class="flex flex-col items-center gap-4 px-4 py-12 text-center text-[var(--text-secondary)]"
+      role="alert"
+    >
+      <p>{{ 'ADMIN.CATEGORIES.LOAD_FAILED' | translate }}</p>
+      <button
+        type="button"
+        class="cursor-pointer rounded-[0.625rem] border-0 bg-[var(--color-primary,#cd2e33)] px-5 py-2.5 font-medium text-white"
+        (click)="backToList()"
+      >
+        {{ 'ADMIN.CATEGORIES.BACK' | translate }}
+      </button>
+    </div>
+  } @else if (store.category(); as category) {
+    <h1 class="m-0 truncate text-2xl font-bold text-[var(--text-primary)]" [title]="category.title">
+      {{ 'ADMIN.CATEGORIES.FORM.UPDATE_TITLE' | translate: { title: category.title } }}
+    </h1>
+
+    <div class="rounded-xl bg-[var(--bg-surface)] p-6">
+      <app-category-form
+        [category]="category"
+        [submitting]="store.submitting()"
+        submitLabel="ADMIN.CATEGORIES.FORM.UPDATE_SUBMIT"
+        (submitted)="onSubmit($event)"
+      />
+    </div>
+  }
+</section>

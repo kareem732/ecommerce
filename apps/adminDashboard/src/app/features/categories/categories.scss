@@ -1,0 +1,28 @@
+/*
+ * Only restyles the PrimeNG table rendered inside <app-data-table> (row hover + header tint).
+ * Tailwind utilities cannot reach that internal markup, so this is the one SCSS exception.
+ */
+:host {
+  display: block;
+  --categories-row-hover: #fbeaea;
+  --categories-head-bg: #fafafa;
+}
+
+:host-context(.dark) {
+  --categories-row-hover: rgba(205, 46, 51, 0.12);
+  --categories-head-bg: rgba(255, 255, 255, 0.04);
+}
+
+::ng-deep app-data-table thead th,
+::ng-deep app-data-table .p-datatable-thead > tr > th {
+  background: var(--categories-head-bg);
+}
+
+::ng-deep app-data-table tbody tr:not(.p-datatable-emptymessage) {
+  transition: background-color 0.15s ease;
+
+  &:hover,
+  &:hover > td {
+    background: var(--categories-row-hover);
+  }
+}

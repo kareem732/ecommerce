@@ -140,6 +140,20 @@ export class AdminLayout {
       }
     }
 
+
+    if (section === AdminRoute.Categories) {
+      if (second === 'add') {
+        items.push({ label: t('ADMIN.CATEGORIES.FORM.ADD_TITLE') });
+      } else if (third === 'edit') {
+        const title = this.breadcrumbs.label();
+        if (title) {
+          items.push({
+            label: this.translate.instant('ADMIN.CATEGORIES.FORM.UPDATE_TITLE', { title }),
+          });
+        }
+      }
+    }
+
     return items;
   });
 
