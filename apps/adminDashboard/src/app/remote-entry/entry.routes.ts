@@ -28,7 +28,30 @@ export const localRoutes: Route[] = [
         loadComponent: () => import('../error-pages/page500/page500').then((m) => m.Page500),
       },
       { path: AdminRoute.Categories, children: [] },
-      { path: AdminRoute.Occasions, children: [] },
+      {
+        path: AdminRoute.Occasions,
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () => import('../features/occasions/occasions').then((m) => m.Occasions),
+          },
+          {
+            path: 'add',
+            loadComponent: () =>
+              import('../features/occasions/components/add-occasion/add-occasion').then(
+                (m) => m.AddOccasion,
+              ),
+          },
+          {
+            path: ':id/edit',
+            loadComponent: () =>
+              import('../features/occasions/components/edit-occasion/edit-occasion').then(
+                (m) => m.EditOccasion,
+              ),
+          },
+        ],
+      },
       {
   path: AdminRoute.Products,
   children: [

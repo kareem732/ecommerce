@@ -138,6 +138,15 @@ export class AdminLayout {
         const title = this.breadcrumbs.label();
         if (title) items.push({ label: title });
       }
+    } else if (section === AdminRoute.Occasions) {
+      if (second === 'add') {
+        items.push({ label: t('ADMIN.OCCASIONS.FORM.ADD_TITLE') });
+      } else if (third === 'edit') {
+        const title = this.breadcrumbs.label();
+        if (title) {
+          items.push({ label: this.translate.instant('ADMIN.OCCASIONS.FORM.UPDATE_TITLE', { title }) });
+        }
+      }
     }
 
     return items;

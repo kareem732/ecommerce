@@ -1,0 +1,7 @@
+<section class="add-occasion">
+  <h1 class="add-occasion__title">{{ 'ADMIN.OCCASIONS.FORM.ADD_TITLE' | translate }}</h1>
+
+  <div class="add-occasion__card">
+    <app-occasion-form [submitting]="store.submitting()" (submitted)="onSubmit($event)" />
+  </div>
+</section>

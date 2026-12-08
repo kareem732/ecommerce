@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  --edit-occasion-card-bg: #fff;
+}
+
+:host-context(.dark) {
+  --edit-occasion-card-bg: var(--surface-card, #18181b);
+}
+
+.edit-occasion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &__title {
+    margin: 0;
+    overflow: hidden;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__card {
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--edit-occasion-card-bg);
+  }
+
+  &__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem 1rem;
+    color: var(--text-secondary, #71717a);
+    text-align: center;
+  }
+
+  &__back {
+    padding: 0.625rem 1.25rem;
+    border: 0;
+    border-radius: 0.625rem;
+    background: var(--color-primary, #cd2e33);
+    color: #fff;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+}

@@ -190,6 +190,45 @@
           "DISCOUNT_TOO_HIGH": "لا يمكن أن يزيد الخصم عن 100%."
         }
       }
+    },
+    "OCCASIONS": {
+      "TITLE": "كل المناسبات",
+      "ADD": "إضافة مناسبة جديدة",
+      "SEARCH_PLACEHOLDER": "بحث",
+      "COUNT": "{{count}} منتج",
+      "EMPTY": "لا توجد مناسبات",
+      "CREATED": "تمت إضافة المناسبة بنجاح",
+      "UPDATED": "تم تحديث المناسبة بنجاح",
+      "DELETED": "تم حذف المناسبة بنجاح",
+      "COLUMNS": {
+        "NAME": "الاسم",
+        "PRODUCTS": "المنتجات"
+      },
+      "ACTIONS": {
+        "EDIT": "تعديل",
+        "DELETE": "حذف"
+      },
+      "DELETE_TITLE": "حذف المناسبة",
+      "DELETE_CONFIRM": "هل أنت متأكد من حذف \"{{title}}\"؟",
+      "CONFIRM_YES": "حذف",
+      "CANCEL": "إلغاء",
+      "LOAD_FAILED": "تعذّر تحميل بيانات المناسبة. حاول مرة أخرى.",
+      "BACK": "رجوع",
+      "FORM": {
+        "ADD_TITLE": "إضافة مناسبة جديدة",
+        "ADD_SUBMIT": "إضافة المناسبة",
+        "UPDATE_TITLE": "تعديل المناسبة: {{title}}",
+        "UPDATE_SUBMIT": "تحديث المناسبة",
+        "NAME": "الاسم",
+        "NAME_PLACEHOLDER": "أدخل اسم المناسبة",
+        "IMAGE": "صورة المناسبة",
+        "UPLOAD_FILE": "رفع ملف",
+        "VIEW_IMAGE": "عرض صورة المناسبة",
+        "ERRORS": {
+          "REQUIRED": "هذا الحقل مطلوب.",
+          "FILE_TOO_LARGE": "يجب أن تكون الصورة أقل من 5 ميجابايت."
+        }
+      }
     }
   },
   "UNAUTHORIZED": {

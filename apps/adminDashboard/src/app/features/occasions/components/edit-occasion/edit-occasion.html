@@ -1,0 +1,23 @@
+<section class="edit-occasion">
+  @if (store.occasionError()) {
+    <div class="edit-occasion__state" role="alert">
+      <p>{{ 'ADMIN.OCCASIONS.LOAD_FAILED' | translate }}</p>
+      <button type="button" class="edit-occasion__back" (click)="backToList()">
+        {{ 'ADMIN.OCCASIONS.BACK' | translate }}
+      </button>
+    </div>
+  } @else if (readyOccasion(); as occasion) {
+    <h1 class="edit-occasion__title" [title]="occasion.title">
+      {{ 'ADMIN.OCCASIONS.FORM.UPDATE_TITLE' | translate: { title: occasion.title } }}
+    </h1>
+
+    <div class="edit-occasion__card">
+      <app-occasion-form
+        [occasion]="occasion"
+        [submitting]="store.submitting()"
+        submitLabel="ADMIN.OCCASIONS.FORM.UPDATE_SUBMIT"
+        (submitted)="onSubmit($event)"
+      />
+    </div>
+  }
+</section>

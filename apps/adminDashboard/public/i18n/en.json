@@ -190,6 +190,45 @@
           "DISCOUNT_TOO_HIGH": "Discount can't be more than 100%."
         }
       }
+    },
+    "OCCASIONS": {
+      "TITLE": "All Occasions",
+      "ADD": "Add a new occasion",
+      "SEARCH_PLACEHOLDER": "Search",
+      "COUNT": "{{count}} products",
+      "EMPTY": "No occasions found",
+      "CREATED": "Occasion added successfully",
+      "UPDATED": "Occasion updated successfully",
+      "DELETED": "Occasion deleted successfully",
+      "COLUMNS": {
+        "NAME": "Name",
+        "PRODUCTS": "Products"
+      },
+      "ACTIONS": {
+        "EDIT": "Edit",
+        "DELETE": "Delete"
+      },
+      "DELETE_TITLE": "Delete occasion",
+      "DELETE_CONFIRM": "Are you sure you want to delete \"{{title}}\"?",
+      "CONFIRM_YES": "Delete",
+      "CANCEL": "Cancel",
+      "LOAD_FAILED": "Couldn't load the occasion. Please try again.",
+      "BACK": "Back",
+      "FORM": {
+        "ADD_TITLE": "Add a New Occasion",
+        "ADD_SUBMIT": "Add Occasion",
+        "UPDATE_TITLE": "Update Occasion: {{title}}",
+        "UPDATE_SUBMIT": "Update Occasion",
+        "NAME": "Name",
+        "NAME_PLACEHOLDER": "Enter occasion name",
+        "IMAGE": "Occasion image",
+        "UPLOAD_FILE": "Upload file",
+        "VIEW_IMAGE": "View occasion image",
+        "ERRORS": {
+          "REQUIRED": "This field is required.",
+          "FILE_TOO_LARGE": "The image must be under 5MB."
+        }
+      }
     }
   },
   "UNAUTHORIZED": {
