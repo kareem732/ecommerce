@@ -19,13 +19,14 @@
       type="file"
       [id]="id"
       [accept]="accept()"
+      [multiple]="multiple()"
       [disabled]="isDisabled()"
       (change)="onFileChange($event)"
     />
 
     <div class="upload__info">
-      @if (file(); as f) {
-      <span class="upload__name" [title]="f.name">{{ f.name }}</span>
+      @if (displayName(); as name) {
+      <span class="upload__name" [title]="name">{{ name }}</span>
       } @else if (currentLabel()) {
       <button type="button" class="upload__review" (click)="reviewClick.emit()">
         <lucide-icon [img]="ImageIcon" [size]="18"></lucide-icon>

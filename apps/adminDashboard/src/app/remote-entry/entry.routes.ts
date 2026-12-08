@@ -27,12 +27,50 @@ export const localRoutes: Route[] = [
         path: "500",
         loadComponent: () => import('../error-pages/page500/page500').then((m) => m.Page500),
       },
-      { path: AdminRoute.Categories, children: [] },
+      { path: AdminRoute.Categories,
+            children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () => import('../features/categories/categories').then((m) => m.Categories),
+          },
+          {
+            path: 'add',
+            loadComponent: () =>
+              import('../features/categories/components/add-category/add-category').then(
+                (m) => m.AddCategory,
+              ),
+          },
+          {
+            path: ':id/edit',
+            loadComponent: () =>
+              import('../features/categories/components/edit-category/edit-category').then(
+                (m) => m.EditCategory,
+              ),
+          },
+        ],
+      },
       { path: AdminRoute.Occasions, children: [] },
       {
-        path: AdminRoute.Products,
-        loadComponent: () => import('../features/products/products').then((m) => m.Products),
-      },
+  path: AdminRoute.Products,
+  children: [
+    {
+      path: '',
+      pathMatch: 'full',
+      loadComponent: () => import('../features/products/products').then((m) => m.Products),
+    },
+    {
+      path: 'add',
+      loadComponent: () =>
+        import('../features/products/components/add-product/add-product').then((m) => m.AddProduct),
+    },
+    {
+      path: ':id/edit',
+      loadComponent: () =>
+        import('../features/products/components/edit-product/edit-product').then((m) => m.EditProduct),
+    },
+  ],
+},
       {
         path: PROFILE_ROUTE,
         pathMatch: 'full',

@@ -1,0 +1,25 @@
+<section class="edit-product">
+  @if (store.productError()) {
+    <div class="edit-product__state" role="alert">
+      <p>{{ 'ADMIN.PRODUCTS.LOAD_FAILED' | translate }}</p>
+      <button type="button" class="edit-product__back" (click)="backToList()">
+        {{ 'ADMIN.PRODUCTS.BACK' | translate }}
+      </button>
+    </div>
+  } @else if (readyProduct(); as product) {
+    <h1 class="edit-product__title" [title]="product.title">
+      {{ 'ADMIN.PRODUCTS.FORM.UPDATE_TITLE' | translate: { title: product.title } }}
+    </h1>
+
+    <div class="edit-product__card">
+      <app-product-form
+        [product]="product"
+        [categories]="store.categoryOptions()"
+        [occasions]="store.occasionOptions()"
+        [submitting]="store.submitting()"
+        submitLabel="ADMIN.PRODUCTS.FORM.UPDATE_SUBMIT"
+        (submitted)="onSubmit($event)"
+      />
+    </div>
+  }
+</section>

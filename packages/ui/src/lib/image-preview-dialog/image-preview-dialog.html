@@ -1,0 +1,49 @@
+<div class="preview" role="dialog" aria-modal="true" [attr.dir]="dir()">
+  <button
+    type="button"
+    class="preview__close"
+    [attr.aria-label]="'COMMON.CLOSE' | translate"
+    (click)="close()"
+  >
+    <lucide-angular [img]="X" [size]="20" />
+  </button>
+
+  <div class="preview__stage">
+    <img class="preview__img" [src]="current()" [alt]="data.alt ?? ''" />
+  </div>
+
+  @if (multiple) {
+    <div class="preview__footer">
+      <div class="preview__dots">
+        @for (url of data.images; track $index) {
+          <button
+            type="button"
+            class="preview__dot"
+            [class.preview__dot--active]="$index === index()"
+            [attr.aria-label]="($index + 1) + ' / ' + data.images.length"
+            (click)="goTo($index)"
+          ></button>
+        }
+      </div>
+
+      <div class="preview__nav">
+        <button
+          type="button"
+          class="preview__arrow"
+          [attr.aria-label]="'COMMON.PREVIOUS' | translate"
+          (click)="prev()"
+        >
+          <lucide-angular [img]="Prev" [size]="16" />
+        </button>
+        <button
+          type="button"
+          class="preview__arrow"
+          [attr.aria-label]="'COMMON.NEXT' | translate"
+          (click)="next()"
+        >
+          <lucide-angular [img]="Next" [size]="16" />
+        </button>
+      </div>
+    </div>
+  }
+</div>

@@ -1,8 +1,15 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
-import { ToastHost } from '@org/ui';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { Breadcrumb, BreadcrumbItem, ToastHost } from '@org/ui';
 import { LoginService, SessionService } from '@org/auth-service';
 import { LanguageEnum, LanguageService } from '@org/shared-i18n';
 import { ThemeService } from '@org/theme';
@@ -16,13 +23,17 @@ import {
   Sun,
   User,
 } from 'lucide-angular';
+import { filter, map, merge, startWith } from 'rxjs';
+import { AdminBreadcrumbService } from './admin-breadcrumb.service';
 import {
   ADMIN_NAV_ITEMS,
   PROFILE_ROUTE,
   LOGIN_ROUTE,
   ROSE_LOGO,
   storefrontHomeUrl,
-  ADMIN_ACCOUNT_ROUTES
+  ADMIN_ACCOUNT_ROUTES,
+  AdminRoute,
+  SECTION_LABELS,
 } from './admin-nav';
 
 @Component({
@@ -35,6 +46,7 @@ import {
     TranslatePipe,
     LucideAngularModule,
     ToastHost,
+    Breadcrumb,
   ],
   templateUrl: './admin-layout.html',
   styleUrl: './admin-layout.scss',
@@ -48,6 +60,8 @@ export class AdminLayout {
   private readonly session = inject(SessionService);
   private readonly loginService = inject(LoginService);
   private readonly router = inject(Router);
+  private readonly translate = inject(TranslateService);
+  private readonly breadcrumbs = inject(AdminBreadcrumbService);
   protected readonly language = inject(LanguageService);
 
   protected readonly navItems = ADMIN_NAV_ITEMS;
@@ -76,6 +90,76 @@ export class AdminLayout {
 
   protected readonly userMenuOpen = signal(false);
   protected readonly mobileMenuOpen = signal(false);
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.url),
+      startWith(this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  private readonly i18nTick = toSignal(
+    merge(this.translate.onLangChange, this.translate.onTranslationChange).pipe(startWith(null)),
+    { initialValue: null },
+  );
+
+  protected readonly crumbs = computed<BreadcrumbItem[]>(() => {
+    this.i18nTick();
+    const t = (key: string): string => this.translate.instant(key);
+
+    const segments = this.url().split(/[?#]/)[0].split('/').filter(Boolean);
+    const start = segments.findIndex((segment) => segment in SECTION_LABELS);
+    const dashboard = t(SECTION_LABELS[AdminRoute.Overview]);
+
+    if (start < 0 || segments[start] === AdminRoute.Overview) {
+      return [{ label: dashboard }];
+    }
+
+    const prefix = segments.slice(0, start);
+    const href = (...parts: string[]) => '/' + [...prefix, ...parts].join('/');
+
+    const rest = segments.slice(start);
+    const [section, second, third] = rest;
+
+    const items: BreadcrumbItem[] = [
+      { label: dashboard, value: href(AdminRoute.Overview) },
+      {
+        label: t(SECTION_LABELS[section]),
+        value: rest.length > 1 ? href(section) : undefined,
+      },
+    ];
+
+    if (section === AdminRoute.Products) {
+      if (second === 'add') {
+        items.push({ label: t('ADMIN.PRODUCTS.FORM.ADD_TITLE') });
+      } else if (third === 'edit') {
+        const title = this.breadcrumbs.label();
+        if (title) items.push({ label: title });
+      }
+    }
+
+
+    if (section === AdminRoute.Categories) {
+      if (second === 'add') {
+        items.push({ label: t('ADMIN.CATEGORIES.FORM.ADD_TITLE') });
+      } else if (third === 'edit') {
+        const title = this.breadcrumbs.label();
+        if (title) {
+          items.push({
+            label: this.translate.instant('ADMIN.CATEGORIES.FORM.UPDATE_TITLE', { title }),
+          });
+        }
+      }
+    }
+
+    return items;
+  });
+
+  protected onCrumb(item: BreadcrumbItem): void {
+    if (item.value) void this.router.navigateByUrl(item.value);
+  }
 
   protected toggleUserMenu(): void {
     this.userMenuOpen.update((open) => !open);
