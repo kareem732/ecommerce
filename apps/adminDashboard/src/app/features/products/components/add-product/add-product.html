@@ -1,0 +1,12 @@
+<section class="add-product">
+  <h1 class="add-product__title">{{ 'ADMIN.PRODUCTS.FORM.ADD_TITLE' | translate }}</h1>
+
+  <div class="add-product__card">
+    <app-product-form
+      [categories]="store.categoryOptions()"
+      [occasions]="store.occasionOptions()"
+      [submitting]="store.submitting()"
+      (submitted)="onSubmit($event)"
+    />
+  </div>
+</section>

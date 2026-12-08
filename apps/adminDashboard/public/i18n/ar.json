@@ -5,6 +5,9 @@
     "LOGOUT": "تسجيل الخروج",
     "SAVE": "حفظ",
     "CANCEL": "إلغاء",
+    "CLOSE": "إغلاق",
+    "PREVIOUS": "السابق",
+    "NEXT": "التالي",
     "SWITCH_LANGUAGE": "English"
   },
   "NAVIGATION": {
@@ -119,20 +122,26 @@
       "RETRY": "إعادة المحاولة"
     },
     "PRODUCTS": {
-      "TITLE": "المنتجات",
+      "TITLE": "كل المنتجات",
+      "ADD": "إضافة منتج جديد",
+      "SEARCH_PLACEHOLDER": "بحث",
       "COUNT": "{{count}} منتج",
       "EMPTY": "لا توجد منتجات",
       "STOCK_COUNT": "{{count}} قطعة",
+      "CREATED": "تمت إضافة المنتج بنجاح",
+      "UPDATED": "تم تحديث المنتج بنجاح",
       "COLUMNS": {
         "IMAGE": "الصورة",
+        "NAME": "الاسم",
         "TITLE": "المنتج",
         "CATEGORY": "الفئة",
         "PRICE": "السعر",
         "STOCK": "المخزون",
+        "SALES": "المبيعات",
         "SOLD": "المبيعات",
+        "RATINGS": "التقييمات",
         "STATUS": "الحالة",
-        "CREATED": "تاريخ الإضافة",
-        "ACTIONS": "الإجراءات"
+        "CREATED": "تاريخ الإضافة"
       },
       "STATUS": {
         "ACTIVE": "نشط",
@@ -142,6 +151,83 @@
         "VIEW": "عرض",
         "EDIT": "تعديل",
         "DELETE": "حذف"
+      },
+      "DELETE_TITLE": "حذف المنتج",
+      "DELETE_CONFIRM": "هل أنت متأكد من حذف \"{{title}}\"؟",
+      "CONFIRM_YES": "حذف",
+      "CANCEL": "إلغاء",
+      "LOAD_FAILED": "تعذّر تحميل بيانات المنتج. حاول مرة أخرى.",
+      "BACK": "رجوع",
+      "FORM": {
+        "ADD_TITLE": "إضافة منتج جديد",
+        "ADD_SUBMIT": "إضافة المنتج",
+        "UPDATE_TITLE": "تعديل المنتج: {{title}}",
+        "UPDATE_SUBMIT": "تحديث المنتج",
+        "TITLE": "العنوان",
+        "TITLE_PLACEHOLDER": "أدخل عنوان المنتج",
+        "DESCRIPTION": "الوصف",
+        "DESCRIPTION_PLACEHOLDER": "أدخل وصف المنتج",
+        "PRICE": "السعر",
+        "PRICE_PLACEHOLDER": "مثال: 5000",
+        "DISCOUNT": "الخصم",
+        "DISCOUNT_PLACEHOLDER": "مثال: 5",
+        "PRICE_AFTER_DISCOUNT": "السعر بعد الخصم",
+        "PRICE_AFTER_PLACEHOLDER": "مثال: 5",
+        "QUANTITY": "الكمية",
+        "QUANTITY_PLACEHOLDER": "مثال: 200",
+        "COVER": "صورة غلاف المنتج",
+        "GALLERY": "معرض صور المنتج",
+        "UPLOAD_FILE": "رفع ملف",
+        "VIEW_COVER": "عرض صورة الغلاف",
+        "VIEW_GALLERY": "عرض معرض الصور",
+        "CATEGORY": "الفئة",
+        "OCCASION": "المناسبة",
+        "SELECT_OPTION": "اختر من القائمة",
+        "ERRORS": {
+          "REQUIRED": "هذا الحقل مطلوب.",
+          "INVALID_NUMBER": "أدخل رقمًا صحيحًا.",
+          "FILE_TOO_LARGE": "يجب أن تكون كل صورة أقل من 5 ميجابايت.",
+          "DISCOUNT_TOO_HIGH": "لا يمكن أن يزيد الخصم عن 100%."
+        }
+      }
+    },
+    "OCCASIONS": {
+      "TITLE": "كل المناسبات",
+      "ADD": "إضافة مناسبة جديدة",
+      "SEARCH_PLACEHOLDER": "بحث",
+      "COUNT": "{{count}} منتج",
+      "EMPTY": "لا توجد مناسبات",
+      "CREATED": "تمت إضافة المناسبة بنجاح",
+      "UPDATED": "تم تحديث المناسبة بنجاح",
+      "DELETED": "تم حذف المناسبة بنجاح",
+      "COLUMNS": {
+        "NAME": "الاسم",
+        "PRODUCTS": "المنتجات"
+      },
+      "ACTIONS": {
+        "EDIT": "تعديل",
+        "DELETE": "حذف"
+      },
+      "DELETE_TITLE": "حذف المناسبة",
+      "DELETE_CONFIRM": "هل أنت متأكد من حذف \"{{title}}\"؟",
+      "CONFIRM_YES": "حذف",
+      "CANCEL": "إلغاء",
+      "LOAD_FAILED": "تعذّر تحميل بيانات المناسبة. حاول مرة أخرى.",
+      "BACK": "رجوع",
+      "FORM": {
+        "ADD_TITLE": "إضافة مناسبة جديدة",
+        "ADD_SUBMIT": "إضافة المناسبة",
+        "UPDATE_TITLE": "تعديل المناسبة: {{title}}",
+        "UPDATE_SUBMIT": "تحديث المناسبة",
+        "NAME": "الاسم",
+        "NAME_PLACEHOLDER": "أدخل اسم المناسبة",
+        "IMAGE": "صورة المناسبة",
+        "UPLOAD_FILE": "رفع ملف",
+        "VIEW_IMAGE": "عرض صورة المناسبة",
+        "ERRORS": {
+          "REQUIRED": "هذا الحقل مطلوب.",
+          "FILE_TOO_LARGE": "يجب أن تكون الصورة أقل من 5 ميجابايت."
+        }
       }
     }
   },

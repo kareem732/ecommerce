@@ -1,0 +1,29 @@
+<form class="occasion-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <app-input
+    formControlName="title"
+    [label]="'ADMIN.OCCASIONS.FORM.NAME' | translate"
+    [placeholder]="'ADMIN.OCCASIONS.FORM.NAME_PLACEHOLDER' | translate"
+    [error]="errorOf('title')"
+  />
+
+  @if (isEdit() && occasion()?.image) {
+    <div class="occasion-form__views">
+      <button type="button" class="occasion-form__view" (click)="onViewImage()">
+        <lucide-icon [img]="ImageIcon" [size]="16" aria-hidden="true" />
+        {{ 'ADMIN.OCCASIONS.FORM.VIEW_IMAGE' | translate }}
+      </button>
+    </div>
+  }
+
+  <app-upload
+    formControlName="image"
+    [label]="'ADMIN.OCCASIONS.FORM.IMAGE' | translate"
+    [buttonLabel]="'ADMIN.OCCASIONS.FORM.UPLOAD_FILE' | translate"
+    [accept]="accept"
+    [error]="errorOf('image')"
+  />
+
+  <button type="submit" class="occasion-form__submit" [disabled]="submitting()">
+    {{ submitLabel() | translate }}
+  </button>
+</form>

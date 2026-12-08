@@ -1,0 +1,79 @@
+:host {
+  display: block;
+  --occasions-row-hover: #fbeaea;
+  --occasions-card-bg: #fff;
+  --occasions-head-bg: #fafafa;
+}
+
+:host-context(.dark) {
+  --occasions-row-hover: rgba(205, 46, 51, 0.12);
+  --occasions-card-bg: var(--surface-card, #18181b);
+  --occasions-head-bg: rgba(255, 255, 255, 0.04);
+}
+
+.occasions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  &__add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border: 0;
+    border-radius: 0.625rem;
+    background: var(--color-primary, #cd2e33);
+    color: #fff;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+
+    &:hover {
+      opacity: 0.9;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary, #cd2e33);
+      outline-offset: 2px;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--occasions-card-bg);
+  }
+
+  ::ng-deep app-data-table thead th,
+  ::ng-deep app-data-table .p-datatable-thead > tr > th {
+    background: var(--occasions-head-bg);
+  }
+
+  ::ng-deep app-data-table tbody tr:not(.p-datatable-emptymessage) {
+    transition: background-color 0.15s ease;
+
+    &:hover,
+    &:hover > td {
+      background: var(--occasions-row-hover);
+    }
+  }
+}

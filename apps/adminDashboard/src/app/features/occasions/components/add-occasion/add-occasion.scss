@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  --add-occasion-card-bg: #fff;
+}
+
+:host-context(.dark) {
+  --add-occasion-card-bg: var(--surface-card, #18181b);
+}
+
+.add-occasion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  &__card {
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--add-occasion-card-bg);
+  }
+}

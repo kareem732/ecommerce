@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  --add-product-card-bg: #fff;
+}
+
+:host-context(.dark) {
+  --add-product-card-bg: var(--surface-card, #18181b);
+}
+
+.add-product {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  &__card {
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: var(--add-product-card-bg);
+  }
+}

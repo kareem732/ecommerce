@@ -1,0 +1,50 @@
+<section class="occasions">
+  <header class="occasions__header">
+    <h1 class="occasions__title">{{ 'ADMIN.OCCASIONS.TITLE' | translate }}</h1>
+
+    <button type="button" class="occasions__add" (click)="onAdd()">
+      <lucide-icon [img]="Plus" [size]="18" aria-hidden="true" />
+      {{ 'ADMIN.OCCASIONS.ADD' | translate }}
+    </button>
+  </header>
+
+  <div class="occasions__card">
+    <app-input
+      [formControl]="searchControl"
+      [icon]="Search"
+      [placeholder]="'ADMIN.OCCASIONS.SEARCH_PLACEHOLDER' | translate"
+    />
+
+    <app-data-table
+      [data]="store.occasions()"
+      [columns]="columns()"
+      [actions]="tableActions()"
+      [paginator]="false"
+      [minWidth]="tableMinWidth()"
+      actionsHeader=""
+      emptyMessage="ADMIN.OCCASIONS.EMPTY"
+      (actionClick)="onAction($event)"
+    >
+      <ng-template appDataTableCell="products" [appDataTableCellOf]="store.occasions()" let-row>
+        {{ 'ADMIN.OCCASIONS.COUNT' | translate: { count: productsCount(row) } }}
+      </ng-template>
+
+      <ng-template appDataTableCell="actions" [appDataTableCellOf]="store.occasions()" let-row>
+        <app-occasion-actions
+          [deleting]="store.deletingId() === row.id"
+          (edit)="onEdit(row)"
+          (remove)="onDelete(row)"
+        />
+      </ng-template>
+    </app-data-table>
+  </div>
+
+  @if (store.totalPages() > 1) {
+    <app-pagination
+      [first]="first()"
+      [rows]="store.limit()"
+      [totalRecords]="store.total()"
+      (pageChange)="store.setPage($event)"
+    />
+  }
+</section>
