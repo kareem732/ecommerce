@@ -32,17 +32,7 @@ import {
   maxFileSize,
 } from '../../utils/product-form.validators';
 import { ImagePreviewService, Input, Select, Textarea, Upload } from '@org/ui';
-
-export type ProductFormField =
-  | 'title'
-  | 'description'
-  | 'price'
-  | 'discount'
-  | 'stock'
-  | 'cover'
-  | 'gallery'
-  | 'categoryId'
-  | 'occasionId';
+import { ProductFormField } from './product-form-field';
 
 @Component({
   selector: 'app-product-form',
@@ -56,7 +46,7 @@ export type ProductFormField =
     Upload,
   ],
   templateUrl: './product-form.html',
-  styleUrl: './product-form.scss',
+  host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductForm {

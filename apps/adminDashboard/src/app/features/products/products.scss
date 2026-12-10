@@ -1,84 +1,29 @@
-:host {
-  display: block;
-  --products-row-hover: #fbeaea;
-  --products-card-bg: #fff;
-  --products-head-bg: #fafafa;
-}
-
-:host-context(.dark) {
-  --products-row-hover: rgba(205, 46, 51, 0.12);
-  --products-card-bg: var(--surface-card, #18181b);
-  --products-head-bg: rgba(255, 255, 255, 0.04);
-}
-
-.products {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-
-  &__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+.products-table ::ng-deep app-data-table {
+  thead th,
+  .p-datatable-thead > tr > th {
+    background: #fafafa;
   }
 
-  &__title {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  &__add {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.25rem;
-    border: 0;
-    border-radius: 0.625rem;
-    background: var(--color-primary, #cd2e33);
-    color: #fff;
-    font: inherit;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.15s;
-
-    &:hover {
-      opacity: 0.9;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary, #cd2e33);
-      outline-offset: 2px;
-    }
-  }
-
-  &__card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    border-radius: 0.75rem;
-    background: var(--products-card-bg);
-  }
-
-  &__stock--low {
-    color: var(--text-error, #dc2626);
-    font-weight: 600;
-  }
-
-  ::ng-deep app-data-table thead th,
-  ::ng-deep app-data-table .p-datatable-thead > tr > th {
-    background: var(--products-head-bg);
-  }
-
-  ::ng-deep app-data-table tbody tr:not(.p-datatable-emptymessage) {
+  tbody tr:not(.p-datatable-emptymessage) {
     transition: background-color 0.15s ease;
 
     &:hover,
     &:hover > td {
-      background: var(--products-row-hover);
+      background: #fbeaea;
+    }
+  }
+}
+
+:host-context(.dark) .products-table ::ng-deep app-data-table {
+  thead th,
+  .p-datatable-thead > tr > th {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  tbody tr:not(.p-datatable-emptymessage) {
+    &:hover,
+    &:hover > td {
+      background: rgba(205, 46, 51, 0.12);
     }
   }
 }

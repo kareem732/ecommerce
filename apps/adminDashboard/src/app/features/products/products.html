@@ -1,14 +1,20 @@
-<section class="products">
-  <header class="products__header">
-    <h1 class="products__title">{{ 'ADMIN.PRODUCTS.TITLE' | translate }}</h1>
+<section class="flex flex-col gap-6">
+  <header class="flex items-center justify-between gap-4">
+    <h1 class="m-0 text-2xl font-bold text-[var(--text-primary)]">
+      {{ 'ADMIN.PRODUCTS.TITLE' | translate }}
+    </h1>
 
-    <button type="button" class="products__add" (click)="onAdd()">
+    <button
+      type="button"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-[0.625rem] border-0 bg-[var(--color-primary,#cd2e33)] px-5 py-3 font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#cd2e33)]"
+      (click)="onAdd()"
+    >
       <lucide-icon [img]="Plus" [size]="18" aria-hidden="true" />
       {{ 'ADMIN.PRODUCTS.ADD' | translate }}
     </button>
   </header>
 
-  <div class="products__card">
+  <div class="products-table flex flex-col gap-6 rounded-xl bg-white p-6 dark:bg-[var(--surface-card,#18181b)]">
     <app-input
       [formControl]="searchControl"
       [icon]="Search"
@@ -29,7 +35,9 @@
         let-row
         let-value="value"
       >
-        <span [class.products__stock--low]="isLowStock(row.stock)">{{ value | number }}</span>
+        <span [class]="isLowStock(row.stock) ? 'font-semibold text-[var(--text-error,#dc2626)]' : ''">
+          {{ value | number }}
+        </span>
       </ng-template>
 
       <ng-template appDataTableCell="actions" [appDataTableCellOf]="store.products()" let-row>

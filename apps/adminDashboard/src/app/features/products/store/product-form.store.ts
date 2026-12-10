@@ -1,5 +1,6 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
-import { forkJoin, map, Observable, of, Subscription, switchMap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { forkJoin, map, Observable, of, switchMap } from 'rxjs';
 import { ProductFormValue } from '../interfaces/product-form';
 import { UploadResponse } from '../interfaces/products.res';
 import { LookupsService } from '../services/lookups.service';
@@ -20,8 +21,8 @@ export class ProductFormStore {
   private readonly _products = inject(ProductsService);
   private readonly _upload = inject(UploadService);
   private readonly _lookups = inject(LookupsService);
+  private readonly _destroyRef = inject(DestroyRef);
   private readonly _state = signal<ProductFormState>(initialProductFormState);
-  private readonly _subscriptions = new Subscription();
 
   readonly lookupsLoading = computed(() => this._state().lookupsLoading);
   readonly product = computed(() => this._state().product);
@@ -30,18 +31,15 @@ export class ProductFormStore {
   readonly categoryOptions = computed(() => toOptions(this._state().categories));
   readonly occasionOptions = computed(() => toOptions(this._state().occasions));
 
-  constructor() {
-    inject(DestroyRef).onDestroy(() => this._subscriptions.unsubscribe());
-  }
-
   loadLookups(): void {
     this._state.update((state) => ({ ...state, lookupsLoading: true }));
 
-    this._subscriptions.add(
-      forkJoin({
-        categories: this._lookups.getAllCategories(),
-        occasions: this._lookups.getAllOccasions(),
-      }).subscribe({
+    forkJoin({
+      categories: this._lookups.getAllCategories(),
+      occasions: this._lookups.getAllOccasions(),
+    })
+      .pipe(takeUntilDestroyed(this._destroyRef))
+      .subscribe({
         next: ({ categories, occasions }) =>
           this._state.update((state) => ({
             ...state,
@@ -50,20 +48,20 @@ export class ProductFormStore {
             lookupsLoading: false,
           })),
         error: () => this._state.update((state) => ({ ...state, lookupsLoading: false })),
-      }),
-    );
+      });
   }
 
   loadProduct(id: string): void {
     this._state.update((state) => ({ ...state, product: null, productError: false }));
 
-    this._subscriptions.add(
-      this._products.getProductById(id).subscribe({
+    this._products
+      .getProductById(id)
+      .pipe(takeUntilDestroyed(this._destroyRef))
+      .subscribe({
         next: (response) =>
           this._state.update((state) => ({ ...state, product: response.payload.product })),
         error: () => this._state.update((state) => ({ ...state, productError: true })),
-      }),
-    );
+      });
   }
 
   submit(value: ProductFormValue, onDone?: () => void): void {
@@ -114,14 +112,12 @@ export class ProductFormStore {
   private save(request$: Observable<unknown>, onDone?: () => void): void {
     this._state.update((state) => ({ ...state, submitting: true }));
 
-    this._subscriptions.add(
-      request$.subscribe({
-        next: () => {
-          this._state.update((state) => ({ ...state, submitting: false }));
-          onDone?.();
-        },
-        error: () => this._state.update((state) => ({ ...state, submitting: false })),
-      }),
-    );
+    request$.pipe(takeUntilDestroyed(this._destroyRef)).subscribe({
+      next: () => {
+        this._state.update((state) => ({ ...state, submitting: false }));
+        onDone?.();
+      },
+      error: () => this._state.update((state) => ({ ...state, submitting: false })),
+    });
   }
 }
