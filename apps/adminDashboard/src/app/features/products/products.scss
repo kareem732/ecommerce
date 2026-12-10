@@ -1,0 +1,29 @@
+.products-table ::ng-deep app-data-table {
+  thead th,
+  .p-datatable-thead > tr > th {
+    background: #fafafa;
+  }
+
+  tbody tr:not(.p-datatable-emptymessage) {
+    transition: background-color 0.15s ease;
+
+    &:hover,
+    &:hover > td {
+      background: #fbeaea;
+    }
+  }
+}
+
+:host-context(.dark) .products-table ::ng-deep app-data-table {
+  thead th,
+  .p-datatable-thead > tr > th {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  tbody tr:not(.p-datatable-emptymessage) {
+    &:hover,
+    &:hover > td {
+      background: rgba(205, 46, 51, 0.12);
+    }
+  }
+}

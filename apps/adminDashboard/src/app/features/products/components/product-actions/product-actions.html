@@ -1,0 +1,21 @@
+<div class="inline-flex items-center gap-2">
+  <button
+    type="button"
+    class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border-0 bg-[#e8f0fe] px-3 py-1.5 text-[0.8125rem] font-medium text-blue-600 transition-opacity enabled:hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-50"
+    [disabled]="deleting()"
+    (click)="edit.emit()"
+  >
+    <lucide-icon [img]="Pencil" [size]="14" aria-hidden="true" />
+    {{ 'ADMIN.PRODUCTS.ACTIONS.EDIT' | translate }}
+  </button>
+
+  <button
+    type="button"
+    class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border-0 bg-[#fdecec] px-3 py-1.5 text-[0.8125rem] font-medium text-[var(--btn-danger-bg,#dc2626)] transition-opacity enabled:hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-50"
+    [disabled]="deleting()"
+    (click)="remove.emit()"
+  >
+    <lucide-icon [img]="Trash2" [size]="14" aria-hidden="true" />
+    {{ 'ADMIN.PRODUCTS.ACTIONS.DELETE' | translate }}
+  </button>
+</div>
