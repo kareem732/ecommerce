@@ -1,49 +1,61 @@
-<section class="flex flex-col gap-4">
-  <header class="flex flex-wrap items-baseline justify-between gap-2">
-    <h1 class="text-xl font-semibold">{{ 'ADMIN.PRODUCTS.TITLE' | translate }}</h1>
-    <span class="text-sm text-[var(--text-secondary)]">
-      {{ 'ADMIN.PRODUCTS.COUNT' | translate: { count: products().length } }}
-    </span>
+<section class="flex flex-col gap-6">
+  <header class="flex items-center justify-between gap-4">
+    <h1 class="m-0 text-2xl font-bold text-[var(--text-primary)]">
+      {{ 'ADMIN.PRODUCTS.TITLE' | translate }}
+    </h1>
+
+    <button
+      type="button"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-[0.625rem] border-0 bg-[var(--color-primary,#cd2e33)] px-5 py-3 font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#cd2e33)]"
+      (click)="onAdd()"
+    >
+      <lucide-icon [img]="Plus" [size]="18" aria-hidden="true" />
+      {{ 'ADMIN.PRODUCTS.ADD' | translate }}
+    </button>
   </header>
 
-  @if (lastAction(); as last) {
-    <p class="rounded-md bg-[var(--color-primary-subtle)] px-3 py-2 text-sm" role="status">
-      {{ 'ADMIN.PRODUCTS.LAST_ACTION.' + last.action.toUpperCase() | translate: { title: last.title } }}
-    </p>
-  }
+  <div class="products-table flex flex-col gap-6 rounded-xl bg-white p-6 dark:bg-[var(--surface-card,#18181b)]">
+    <app-input
+      [formControl]="searchControl"
+      [icon]="Search"
+      [placeholder]="'ADMIN.PRODUCTS.SEARCH_PLACEHOLDER' | translate"
+    />
 
-  <div class="overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)]">
     <app-data-table
-      [data]="products()"
-      [columns]="columns"
-      [actions]="actions"
-      [rows]="8"
-      minWidth="64rem"
-      actionsHeader="ADMIN.PRODUCTS.COLUMNS.ACTIONS"
+      [data]="store.products()"
+      [columns]="columns()"
+      [actions]="tableActions()"
+      [paginator]="false"
       emptyMessage="ADMIN.PRODUCTS.EMPTY"
       (actionClick)="onAction($event)"
     >
-      <ng-template appDataTableCell="quantity" let-value="value">
-        <span
-          class="font-medium"
-          [style.color]="value <= lowStock ? 'var(--btn-danger-bg)' : null"
-        >
-          {{ 'ADMIN.PRODUCTS.STOCK_COUNT' | translate: { count: value } }}
+      <ng-template
+        appDataTableCell="stock"
+        [appDataTableCellOf]="store.products()"
+        let-row
+        let-value="value"
+      >
+        <span [class]="isLowStock(row.stock) ? 'font-semibold text-[var(--text-error,#dc2626)]' : ''">
+          {{ value | number }}
         </span>
       </ng-template>
 
-      <ng-template appDataTableCell="status" [appDataTableCellOf]="products()" let-row>
-        <span
-          class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium"
-          [class]="
-            row.status === 'ACTIVE'
-              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-              : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'
-          "
-        >
-          {{ 'ADMIN.PRODUCTS.STATUS.' + row.status | translate }}
-        </span>
+      <ng-template appDataTableCell="actions" [appDataTableCellOf]="store.products()" let-row>
+        <app-product-actions
+          [deleting]="store.deletingId() === row.id"
+          (edit)="onEdit(row)"
+          (remove)="onDelete(row)"
+        />
       </ng-template>
     </app-data-table>
   </div>
+
+  @if (store.totalPages() > 1) {
+    <app-pagination
+      [first]="first()"
+      [rows]="store.limit()"
+      [totalRecords]="store.total()"
+      (pageChange)="store.setPage($event)"
+    />
+  }
 </section>

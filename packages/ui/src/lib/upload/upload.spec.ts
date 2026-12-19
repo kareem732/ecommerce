@@ -7,14 +7,15 @@ describe('Upload', () => {
   const nativeInput = () =>
     root().querySelector('input[type="file"]') as HTMLInputElement;
 
-  function pickFile(file: File | null) {
+  function pickFiles(files: File[]) {
     Object.defineProperty(nativeInput(), 'files', {
-      value: file ? [file] : [],
+      value: files,
       configurable: true,
     });
     nativeInput().dispatchEvent(new Event('change'));
     fixture.detectChanges();
   }
+  const pickFile = (file: File | null) => pickFiles(file ? [file] : []);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -41,6 +42,30 @@ describe('Upload', () => {
     expect(onTouched).toHaveBeenCalled();
     expect(root().querySelector('.upload__name')?.textContent).toContain(
       'photo.png',
+    );
+  });
+
+  it('emits null in single mode when the selection is cleared', () => {
+    const onChange = jest.fn();
+    fixture.componentInstance.registerOnChange(onChange);
+    pickFile(null);
+    expect(onChange).toHaveBeenCalledWith(null);
+  });
+
+  it('emits an array and lists every name in multiple mode', () => {
+    const onChange = jest.fn();
+    fixture.componentRef.setInput('multiple', true);
+    fixture.componentInstance.registerOnChange(onChange);
+    fixture.detectChanges();
+    const a = new File(['a'], 'a.png', { type: 'image/png' });
+    const b = new File(['b'], 'b.png', { type: 'image/png' });
+
+    pickFiles([a, b]);
+
+    expect(nativeInput().multiple).toBe(true);
+    expect(onChange).toHaveBeenCalledWith([a, b]);
+    expect(root().querySelector('.upload__name')?.textContent).toContain(
+      'a.png, b.png',
     );
   });
 
@@ -73,6 +98,15 @@ describe('Upload', () => {
     expect(fixture.componentInstance.file()).not.toBeNull();
     fixture.componentInstance.writeValue(null);
     expect(fixture.componentInstance.file()).toBeNull();
+    expect(fixture.componentInstance.files()).toEqual([]);
+  });
+
+  it('writeValue accepts an array of files', () => {
+    const a = new File(['a'], 'a.png');
+    const b = new File(['b'], 'b.png');
+    fixture.componentInstance.writeValue([a, b]);
+    expect(fixture.componentInstance.files()).toEqual([a, b]);
+    expect(fixture.componentInstance.displayName()).toBe('a.png, b.png');
   });
 
   it('shows the error', () => {

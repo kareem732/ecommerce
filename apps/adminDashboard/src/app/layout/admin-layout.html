@@ -104,7 +104,7 @@
       class="relative z-40 flex h-14 shrink-0 items-center gap-3 border-b border-[var(--border-default)] bg-[var(--bg-surface)] px-3 sm:px-4 lg:z-auto lg:h-12 lg:px-3"
     >
       <img [src]="logo" alt="Rose" class="h-9 w-auto object-contain lg:hidden" />
-      <span class="text-xs text-[var(--text-secondary)]">{{ 'NAVIGATION.DASHBOARD' | translate }}</span>
+      <app-breadcrumb class="min-w-0" [items]="crumbs()" (itemClick)="onCrumb($event)" />
 
       <div class="ms-auto flex items-center gap-1">
         <!-- Theme -->

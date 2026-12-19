@@ -30,9 +30,25 @@ export const localRoutes: Route[] = [
       { path: AdminRoute.Categories, children: [] },
       { path: AdminRoute.Occasions, children: [] },
       {
-        path: AdminRoute.Products,
-        loadComponent: () => import('../features/products/products').then((m) => m.Products),
-      },
+  path: AdminRoute.Products,
+  children: [
+    {
+      path: '',
+      pathMatch: 'full',
+      loadComponent: () => import('../features/products/products').then((m) => m.Products),
+    },
+    {
+      path: 'add',
+      loadComponent: () =>
+        import('../features/products/components/add-product/add-product').then((m) => m.AddProduct),
+    },
+    {
+      path: ':id/edit',
+      loadComponent: () =>
+        import('../features/products/components/edit-product/edit-product').then((m) => m.EditProduct),
+    },
+  ],
+},
       {
         path: PROFILE_ROUTE,
         pathMatch: 'full',

@@ -1,0 +1,118 @@
+<form class="flex flex-col gap-5" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <app-input
+    formControlName="title"
+    [label]="'ADMIN.PRODUCTS.FORM.TITLE' | translate"
+    [placeholder]="'ADMIN.PRODUCTS.FORM.TITLE_PLACEHOLDER' | translate"
+    [error]="errorOf('title')"
+  />
+
+  <app-textarea
+    formControlName="description"
+    [label]="'ADMIN.PRODUCTS.FORM.DESCRIPTION' | translate"
+    [placeholder]="'ADMIN.PRODUCTS.FORM.DESCRIPTION_PLACEHOLDER' | translate"
+    [rows]="6"
+    [error]="errorOf('description')"
+  />
+
+  <div class="grid grid-cols-1 items-start gap-4 md:grid-cols-3">
+    <app-input
+      formControlName="price"
+      type="number"
+      [label]="'ADMIN.PRODUCTS.FORM.PRICE' | translate"
+      [placeholder]="'ADMIN.PRODUCTS.FORM.PRICE_PLACEHOLDER' | translate"
+      [error]="errorOf('price')"
+    />
+
+    <app-input
+      formControlName="discount"
+      type="number"
+      [label]="'ADMIN.PRODUCTS.FORM.DISCOUNT' | translate"
+      [placeholder]="'ADMIN.PRODUCTS.FORM.DISCOUNT_PLACEHOLDER' | translate"
+      [error]="errorOf('discount')"
+    />
+
+    <app-input
+      formControlName="priceAfterDiscount"
+      type="number"
+      [label]="'ADMIN.PRODUCTS.FORM.PRICE_AFTER_DISCOUNT' | translate"
+      [placeholder]="'ADMIN.PRODUCTS.FORM.PRICE_AFTER_PLACEHOLDER' | translate"
+    />
+  </div>
+
+  <app-input
+    formControlName="stock"
+    type="number"
+    [label]="'ADMIN.PRODUCTS.FORM.QUANTITY' | translate"
+    [placeholder]="'ADMIN.PRODUCTS.FORM.QUANTITY_PLACEHOLDER' | translate"
+    [error]="errorOf('stock')"
+  />
+
+  <app-select
+    formControlName="categoryId"
+    [label]="'ADMIN.PRODUCTS.FORM.CATEGORY' | translate"
+    [placeholder]="'ADMIN.PRODUCTS.FORM.SELECT_OPTION' | translate"
+    [options]="categories()"
+    [error]="errorOf('categoryId')"
+  />
+
+  <app-select
+    formControlName="occasionId"
+    [label]="'ADMIN.PRODUCTS.FORM.OCCASION' | translate"
+    [placeholder]="'ADMIN.PRODUCTS.FORM.SELECT_OPTION' | translate"
+    [options]="occasions()"
+    [error]="errorOf('occasionId')"
+  />
+
+  @if (isEdit()) {
+    <div class="flex flex-wrap justify-end gap-3">
+      @if (product()?.cover) {
+        <button
+          type="button"
+          class="inline-flex w-auto cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-default,#e4e4e7)] bg-transparent px-3 py-1.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-600/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          (click)="onViewCover()"
+        >
+          <lucide-icon [img]="ImageIcon" [size]="16" aria-hidden="true" />
+          {{ 'ADMIN.PRODUCTS.FORM.VIEW_COVER' | translate }}
+        </button>
+      }
+
+      @if (galleryUrls().length) {
+        <button
+          type="button"
+          class="inline-flex w-auto cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-default,#e4e4e7)] bg-transparent px-3 py-1.5 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-600/6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          (click)="onViewGallery()"
+        >
+          <lucide-icon [img]="Images" [size]="16" aria-hidden="true" />
+          {{ 'ADMIN.PRODUCTS.FORM.VIEW_GALLERY' | translate }}
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
+      <app-upload
+        formControlName="cover"
+        [label]="'ADMIN.PRODUCTS.FORM.COVER' | translate"
+        [buttonLabel]="'ADMIN.PRODUCTS.FORM.UPLOAD_FILE' | translate"
+        [accept]="accept"
+        [error]="errorOf('cover')"
+      />
+
+      <app-upload
+        formControlName="gallery"
+        [multiple]="true"
+        [label]="'ADMIN.PRODUCTS.FORM.GALLERY' | translate"
+        [buttonLabel]="'ADMIN.PRODUCTS.FORM.UPLOAD_FILE' | translate"
+        [accept]="accept"
+        [error]="errorOf('gallery')"
+      />
+    </div>
+  }
+
+  <button
+    type="submit"
+    class="mt-4 w-full cursor-pointer rounded-[0.625rem] border-0 bg-[var(--color-primary,#cd2e33)] px-5 py-3.5 font-semibold text-white transition-opacity enabled:hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#cd2e33)] disabled:cursor-not-allowed disabled:opacity-60"
+    [disabled]="submitting()"
+  >
+    {{ submitLabel() | translate }}
+  </button>
+</form>

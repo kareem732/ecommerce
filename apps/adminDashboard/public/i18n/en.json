@@ -5,6 +5,9 @@
     "LOGOUT": "Logout",
     "SAVE": "Save",
     "CANCEL": "Cancel",
+    "CLOSE": "Close",
+    "PREVIOUS": "Previous",
+    "NEXT": "Next",
     "SWITCH_LANGUAGE": "العربية"
   },
   "NAVIGATION": {
@@ -119,20 +122,26 @@
       "RETRY": "Try again"
     },
     "PRODUCTS": {
-      "TITLE": "Products",
+      "TITLE": "All Products",
+      "ADD": "Add a new product",
+      "SEARCH_PLACEHOLDER": "Search",
       "COUNT": "{{count}} products",
       "EMPTY": "No products found",
       "STOCK_COUNT": "{{count}} pcs",
+      "CREATED": "Product added successfully",
+      "UPDATED": "Product updated successfully",
       "COLUMNS": {
         "IMAGE": "Image",
+        "NAME": "Name",
         "TITLE": "Product",
         "CATEGORY": "Category",
         "PRICE": "Price",
         "STOCK": "Stock",
+        "SALES": "Sales",
         "SOLD": "Sold",
+        "RATINGS": "Ratings",
         "STATUS": "Status",
-        "CREATED": "Created",
-        "ACTIONS": "Actions"
+        "CREATED": "Created"
       },
       "STATUS": {
         "ACTIVE": "Active",
@@ -142,6 +151,44 @@
         "VIEW": "View",
         "EDIT": "Edit",
         "DELETE": "Delete"
+      },
+      "DELETE_TITLE": "Delete product",
+      "DELETE_CONFIRM": "Are you sure you want to delete \"{{title}}\"?",
+      "CONFIRM_YES": "Delete",
+      "CANCEL": "Cancel",
+      "LOAD_FAILED": "Couldn't load the product. Please try again.",
+      "BACK": "Back",
+      "FORM": {
+        "ADD_TITLE": "Add a New Product",
+        "ADD_SUBMIT": "Add Product",
+        "UPDATE_TITLE": "Update Product: {{title}}",
+        "UPDATE_SUBMIT": "Update Product",
+        "TITLE": "Title",
+        "TITLE_PLACEHOLDER": "Enter product title",
+        "DESCRIPTION": "Description",
+        "DESCRIPTION_PLACEHOLDER": "Enter product description",
+        "PRICE": "Price",
+        "PRICE_PLACEHOLDER": "Example: 5000",
+        "DISCOUNT": "Discount",
+        "DISCOUNT_PLACEHOLDER": "Example: 5",
+        "PRICE_AFTER_DISCOUNT": "Price after discount",
+        "PRICE_AFTER_PLACEHOLDER": "Example: 5",
+        "QUANTITY": "Quantity",
+        "QUANTITY_PLACEHOLDER": "Example: 200",
+        "COVER": "Product cover image",
+        "GALLERY": "Product gallery",
+        "UPLOAD_FILE": "Upload file",
+        "VIEW_COVER": "View product cover",
+        "VIEW_GALLERY": "View product gallery",
+        "CATEGORY": "Category",
+        "OCCASION": "Occasion",
+        "SELECT_OPTION": "Select an option",
+        "ERRORS": {
+          "REQUIRED": "This field is required.",
+          "INVALID_NUMBER": "Enter a valid number.",
+          "FILE_TOO_LARGE": "Each image must be under 5MB.",
+          "DISCOUNT_TOO_HIGH": "Discount can't be more than 100%."
+        }
       }
     }
   },

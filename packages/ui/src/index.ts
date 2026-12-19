@@ -30,3 +30,5 @@ export * from './lib/tabs/tabs.types';
 export * from './lib/textarea/textarea';
 export * from './lib/upload/upload';
 export * from './lib/toast-host/toast-host';
+export * from './lib/image-preview-dialog/image-preview.service';
+export * from './lib/image-preview-dialog/image-preview-dialog.model';
