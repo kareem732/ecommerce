@@ -1,0 +1,59 @@
+<section class="flex flex-col gap-6">
+  <header class="flex items-center justify-between gap-4">
+    <h1 class="m-0 text-2xl font-bold text-[var(--text-primary)]">
+      {{ 'ADMIN.CATEGORIES.TITLE' | translate }}
+    </h1>
+
+    <button
+      type="button"
+      class="inline-flex cursor-pointer items-center gap-2 rounded-[0.625rem] border-0 bg-[var(--color-primary,#cd2e33)] px-3 py-2.5 font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary,#cd2e33)] sm:px-5 sm:py-3"
+      [attr.aria-label]="'ADMIN.CATEGORIES.ADD' | translate"
+      (click)="onAdd()"
+    >
+      <lucide-icon [img]="Plus" [size]="18" aria-hidden="true" />
+      <span class="hidden sm:inline">{{ 'ADMIN.CATEGORIES.ADD' | translate }}</span>
+    </button>
+  </header>
+
+  <div class="flex flex-col gap-6 rounded-xl bg-[var(--bg-surface)] p-6 w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-white">
+    <app-input
+      [formControl]="searchControl"
+      [icon]="Search"
+      [placeholder]="'ADMIN.CATEGORIES.SEARCH_PLACEHOLDER' | translate"
+    />
+
+    <app-data-table
+      [data]="store.categories()"
+      [columns]="columns()"
+      [actions]="tableActions()"
+      [paginator]="false"
+      emptyMessage="ADMIN.CATEGORIES.EMPTY"
+      (actionClick)="onAction($event)"
+    >
+      <ng-template
+        appDataTableCell="_count.products"
+        [appDataTableCellOf]="store.categories()"
+        let-value="value"
+      >
+        {{ 'ADMIN.CATEGORIES.COUNT' | translate: { count: value } }}
+      </ng-template>
+
+      <ng-template appDataTableCell="actions" [appDataTableCellOf]="store.categories()" let-row>
+        <app-category-actions
+          [deleting]="store.deletingId() === row.id"
+          (edit)="onEdit(row)"
+          (remove)="onDelete(row)"
+        />
+      </ng-template>
+    </app-data-table>
+  </div>
+
+  @if (store.totalPages() > 1) {
+    <app-pagination
+      [first]="first()"
+      [rows]="store.limit()"
+      [totalRecords]="store.total()"
+      (pageChange)="store.setPage($event)"
+    />
+  }
+</section>

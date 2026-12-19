@@ -28,6 +28,43 @@
       "SUBMIT": "تسجيل الدخول",
       "ERROR": "تعذر تسجيل الدخول. حاول مرة أخرى."
     },
+    "CATEGORIES": {
+      "TITLE": "كل الفئات",
+      "ADD": "إضافة فئة جديدة",
+      "SEARCH_PLACEHOLDER": "بحث...",
+      "COUNT": "{{count}} منتج",
+      "EMPTY": "لا توجد فئات",
+      "CREATED": "تمت إضافة الفئة بنجاح",
+      "UPDATED": "تم تحديث الفئة بنجاح",
+      "COLUMNS": {
+        "NAME": "الاسم",
+        "PRODUCTS": "المنتجات"
+      },
+      "ACTIONS": {
+        "EDIT": "تعديل",
+        "DELETE": "حذف"
+      },
+      "DELETE_CONFIRM": "هل أنت متأكد من حذف \"{{title}}\"؟",
+      "CONFIRM_YES": "حذف",
+      "CANCEL": "إلغاء",
+      "LOAD_FAILED": "تعذّر تحميل بيانات الفئة. حاول مرة أخرى.",
+      "BACK": "رجوع",
+      "FORM": {
+        "ADD_TITLE": "إضافة فئة جديدة",
+        "ADD_SUBMIT": "إضافة الفئة",
+        "UPDATE_TITLE": "تعديل الفئة: {{title}}",
+        "UPDATE_SUBMIT": "تحديث الفئة",
+        "NAME": "الاسم",
+        "NAME_PLACEHOLDER": "أدخل اسم الفئة",
+        "IMAGE": "صورة الفئة",
+        "UPLOAD_FILE": "رفع ملف",
+        "VIEW_IMAGE": "عرض صورة الفئة",
+        "ERRORS": {
+          "REQUIRED": "هذا الحقل مطلوب.",
+          "FILE_TOO_LARGE": "يجب أن تكون الصورة أقل من 5 ميجابايت."
+        }
+      }
+    },
     "PREVIEW_WEBSITE": "معاينة الموقع",
     "MAIN_NAV": "القائمة الرئيسية",
     "NAV": {
